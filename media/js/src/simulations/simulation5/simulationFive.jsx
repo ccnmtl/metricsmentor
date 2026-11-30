@@ -3,7 +3,11 @@ import { SimulationPanel } from '../../SimulationPanel';
 import { STATIC_URL, createSubmission, getCoursePk } from '../../utils/utils';
 import { StepProgressButton } from '../../StepProgressButton';
 import { WhatIsD1xD2 } from './whatIsD1xD2';
-import { InteractionsD1D2Modal } from './interactionD1D2modal';
+import { WhatIsDxX } from './whatIsDxX';
+import {
+    InteractionsD1D2Modal, EquationsCoefficientsD1D2Modal
+} from './interactionD1D2modal';
+import { InteractionsDxXModal } from './interactionDxXmodal';
 import { NoInteractionTable, WithInteractionTable } from './d1xd2Tables';
 import { InteractionGraph, InteractionGraphs } from './interactionGraph';
 import { RealDataD1D2 } from './realDataD1D2';
@@ -20,6 +24,9 @@ export const SimulationFive = () => {
         noInteraction: true,
         withInteraction: false,
         effectsDiD: false,
+    });
+    const [dxxModels, setDxxModels] = useState({
+        noInteraction: true,
     });
     const [realDataSelected, setRealDataSelected] = useState(null);
     const [realDataModels, setRealDataModels] = useState({
@@ -68,19 +75,13 @@ export const SimulationFive = () => {
         subtitle: 'Simulation 5',
         title: 'Interactions',
         content: <>
-            {/* <p>
-                This simulation focuses on Interaction Variables in regression
-                models. Interactions allow us to see how the effect of one
-                independent variable on the dependent variable changes
-                depending on the value of another independent variable.
-            </p> */}
-            It can be useful to have interaction terms (multiplication of 2
-            variables) in the regression. There are 3 kinds of intereactions:
+            Interaction terms are formed by multiplying two independent
+            variables in a regression. This module explores three types of
+            interactions:
             <ul>
-                <li>Interaction between 2 dummies (D1xD2).</li>
-                <li>Interaction between a dummy and a continuous variable (DxX).
-                </li>
-                <li>Interactions between 2 continuous variables (X1xX2).</li>
+                <li>between two dummy variables (D1D2),</li>
+                <li>between a dummy and a continuous variable (DX), and</li>
+                <li>between two continuous variables (X1X2).</li>
             </ul>
             {mkModuleBtns()}
         </>
@@ -178,11 +179,12 @@ export const SimulationFive = () => {
             title: 'Learning objectives: D × X interactions',
             content: <>
                 <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                    Sed do eiusmod tempor incididunt ut labore et dolore
-                    magna aliqua. Ut enim ad minim veniam, quis nostrud
-                    exercitation ullamco laboris nisi ut aliquip ex ea
-                    commodo consequat.
+                    After completing this section, you’ll understand how an
+                    interaction between a dummy variable, D, and continuous
+                    variable, X, allows different slopes for D=0 and D=1
+                    groups. You’ll compare this with a no-interaction model,
+                    which assumes parallel regression lines, and interpret how
+                    the difference between the two groups changes with X.
                 </p>
                 {mkProgressBar()}
             </>
@@ -192,11 +194,10 @@ export const SimulationFive = () => {
             title: 'What are D × X interactions?',
             content: <>
                 {progress[stage] < 1 && (
-                    <p>
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                        Sed do eiusmod tempor incididunt ut labore et dolore
-                        magna aliqua.
-                    </p>
+                    <WhatIsDxX
+                        checkedModels={dxxModels}
+                        setCheckedModels={setDxxModels}
+                    />
                 )}
                 <StepProgressButton
                     progress={progress}
@@ -406,13 +407,17 @@ export const SimulationFive = () => {
                             )}
                         </div>
                     }
-                    modals={[<InteractionsD1D2Modal key="d1d2-modal" />]}
+                    modals={[
+                        <InteractionsD1D2Modal key="d1d2-modal" />,
+                        <EquationsCoefficientsD1D2Modal
+                            key="d1d2-equations-modal" />,
+                    ]}
                 />
             )}
             {stage === 1 && (
                 <SimulationPanel steps={dXxSteps}
                     graphContent={<div className="p-4">Interactive Graph</div>}
-                    modals={[]}
+                    modals={[<InteractionsDxXModal key="dxx-modal" />]}
                 />
             )}
             {stage === 2 && (

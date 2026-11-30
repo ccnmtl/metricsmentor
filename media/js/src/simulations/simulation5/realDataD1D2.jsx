@@ -121,7 +121,7 @@ export const RealDataD1D2 = ({
             <button
                 className="btn btn-primary mt-2"
                 data-bs-toggle="modal"
-                data-bs-target="#interactionOfVariablesModal">
+                data-bs-target="#equationsCoefficientsD1D2Modal">
                 Equations and coefficients
             </button>
             {selected === 0 && <>
