@@ -15,11 +15,13 @@ export const WhatIsDxX = ({ checkedModels, setCheckedModels }) => {
     return (
         <>
             <p>
-                A DxX interaction allows the relationship between X and Y to
-                differ between the D=0 and D=1 groups. Without the
-                interaction, both groups have the same slope. Adding the
-                interaction term allows each group to have a different slope,
-                with {inlineKatex('\\beta_3')} measuring the difference
+                A {inlineKatex('D \\times X')} interaction allows the
+                relationship between {inlineKatex('X')} and {inlineKatex('Y')}
+                to differ between the {inlineKatex('D=0')} and
+                {' '}{inlineKatex('D=1')} groups. Without the interaction, both
+                groups have the same slope. Adding the interaction term allows
+                each group to have a different slope, with
+                {' '}{inlineKatex('\\beta_3')} measuring the difference
                 between them.
             </p>
             <PromptBlock
@@ -41,8 +43,11 @@ export const WhatIsDxX = ({ checkedModels, setCheckedModels }) => {
                 + 'graphs.',
                 'Pay attention to the intercepts, slopes, and distance '
                 + 'between the two regression lines.',
-                'Notice whether the predicted difference between D=0 and D=1 '
-                + 'changes as X changes.',
+                <span key="dxx-prompt-difference">
+                    Notice whether the predicted difference between
+                    {' '}{inlineKatex('D=0')} and {inlineKatex('D=1')} changes
+                    as {inlineKatex('X')} changes.
+                </span>,
             ]} />
 
             <div className="form-check mt-3">
@@ -61,11 +66,13 @@ export const WhatIsDxX = ({ checkedModels, setCheckedModels }) => {
             {checkedModels.noInteraction ? (
                 <div className="ps-4 mt-2 mb-3 dataset-variable-item">
                     <p>
-                        In a no-interaction model, X has the same effect on Y
-                        for both D=0 and D=1 groups. The two regression lines
-                        have the same slope and are parallel. The predicted
-                        difference in Y between the groups remains constant at
-                        every value of X.
+                        In a no-interaction model, {inlineKatex('X')} has the
+                        same effect on {inlineKatex('Y')} for both
+                        {' '}{inlineKatex('D=0')} and {inlineKatex('D=1')}
+                        {' '}groups. The two regression lines have the same
+                        slope and are parallel. The predicted difference in
+                        {' '}{inlineKatex('Y')} between the groups remains
+                        constant at every value of {inlineKatex('X')}.
                     </p>
                     <p className='fw-bold'>For no-interaction model:</p>
 
@@ -85,7 +92,8 @@ export const WhatIsDxX = ({ checkedModels, setCheckedModels }) => {
                     <div className='mt-4'><b>Key Points:</b>
                         <ul>
                             <li>
-                                For both D=0 and D=1 regressions: Without
+                                For both {inlineKatex('D=0')} and
+                                {' '}{inlineKatex('D=1')} regressions: Without
                                 interaction, the model assumes the two groups
                                 have identical regression slopes,{' '}
                                 <Katex tex={'\\hat\\beta_2'} />, and are
@@ -93,12 +101,13 @@ export const WhatIsDxX = ({ checkedModels, setCheckedModels }) => {
                             </li>
                             <li>
                                 Interpretation for both groups: a one-unit
-                                increase in X is associated with 6.81 unit
-                                change in Y.
+                                increase in {inlineKatex('X')} is associated
+                                with 6.81 unit change in {inlineKatex('Y')}.
                             </li>
                             <li>
-                                The predicted difference in Y between the
-                                groups doesn’t change with X:
+                                The predicted difference in
+                                {' '}{inlineKatex('Y')} between the groups
+                                doesn’t change with {inlineKatex('X')}:
                                 <div className="mt-2">
                                     <Katex tex={
                                         '\\hat{Y}_{D=1} - \\hat{Y}_{D=0} = '
@@ -115,6 +124,92 @@ export const WhatIsDxX = ({ checkedModels, setCheckedModels }) => {
             ) : (
                 <div className="dataset-variable-item" />
             )}
+
+            <div className="form-check mt-3">
+                <input
+                    className="form-check-input"
+                    type="checkbox"
+                    id="dxx-with-interaction-check"
+                    checked={checkedModels.withInteraction}
+                    onChange={() => handleCheckbox('withInteraction')}
+                />
+                <label className="form-check-label"
+                    htmlFor="dxx-with-interaction-check">
+                    With-interaction model
+                </label>
+            </div>
+            {checkedModels.withInteraction ? (
+                <div className="ps-4 mt-2 mb-3 dataset-variable-item">
+                    <p>
+                        In a model with interaction, the effect of
+                        {' '}{inlineKatex('X')} on {inlineKatex('Y')} differs
+                        between the {inlineKatex('D=0')} and
+                        {' '}{inlineKatex('D=1')} groups. The regression lines
+                        have different slopes, so they aren’t parallel. The
+                        difference in predicted {inlineKatex('Y')} between the
+                        two groups changes with {inlineKatex('X')}.
+                    </p>
+                    <p className='fw-bold'>For with-interaction model:</p>
+
+                    <Katex tex={
+                        '\\hat{Y}_i = \\hat\\beta_0 + \\hat\\beta_1 D_i '
+                        + '+ \\hat\\beta_2 X_i '
+                        + '+ \\hat\\beta_3 (D_i \\times X_i)'
+                    } />
+
+                    <p className='mt-4 fw-bold'>
+                        Resulting regression equation:
+                    </p>
+
+                    <Katex tex={
+                        '\\hat{Y}_i = 364.85 + 47.63 D_i + 8.43 X_i '
+                        + '- 2.63 (D_i \\times X_i)'
+                    } />
+
+                    <div className='mt-4'><b>Key Points:</b>
+                        <ul>
+                            <li>
+                                The regression lines aren’t parallel because
+                                the two groups have different slopes.
+                            </li>
+                            <li>
+                                For the {inlineKatex('D=0')} group: a one-unit
+                                increase in {inlineKatex('X')} is associated
+                                with 8.43 unit change in {inlineKatex('Y')}
+                                (<Katex tex={'\\hat\\beta_2'} />)
+                            </li>
+                            <li>
+                                For the {inlineKatex('D=1')} group: a one-unit
+                                increase in {inlineKatex('X')} is associated
+                                with 5.80 unit change in {inlineKatex('Y')}
+                                (<Katex
+                                    tex={'\\hat\\beta_2 + \\hat\\beta_3'} />)
+                            </li>
+                            <li>
+                                The predicted difference in
+                                {' '}{inlineKatex('Y')} between the groups is a
+                                function of {inlineKatex('X')}:
+                                <div className="mt-2">
+                                    <Katex tex={
+                                        '\\hat{Y}_{D=1} - \\hat{Y}_{D=0} = '
+                                        + '[(\\hat\\beta_0 + \\hat\\beta_1) '
+                                        + '+ (\\hat\\beta_2 + \\hat\\beta_3) X]'
+                                        + ' - [\\hat\\beta_0 + \\hat\\beta_2 X]'
+                                        + ' = \\hat\\beta_1 + \\hat\\beta_3 X'
+                                    } />
+                                </div>
+                            </li>
+                            <li>
+                                The interaction coefficient,{' '}
+                                <Katex tex={'\\hat\\beta_3'} />, measures the
+                                difference between the two groups’ slopes.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            ) : (
+                <div className="dataset-variable-item" />
+            )}
         </>
     );
 };
@@ -122,6 +217,7 @@ export const WhatIsDxX = ({ checkedModels, setCheckedModels }) => {
 WhatIsDxX.propTypes = {
     checkedModels: PropTypes.shape({
         noInteraction: PropTypes.bool.isRequired,
+        withInteraction: PropTypes.bool.isRequired,
     }).isRequired,
     setCheckedModels: PropTypes.func.isRequired,
 };
