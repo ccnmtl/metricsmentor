@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { SimulationPanel } from '../../SimulationPanel';
-import { STATIC_URL, createSubmission, getCoursePk } from '../../utils/utils';
+import {
+    STATIC_URL, createSubmission, getCoursePk, inlineKatex
+} from '../../utils/utils';
 import { StepProgressButton } from '../../StepProgressButton';
 import { WhatIsD1xD2 } from './whatIsD1xD2';
 import { WhatIsDxX } from './whatIsDxX';
@@ -27,6 +29,7 @@ export const SimulationFive = () => {
     });
     const [dxxModels, setDxxModels] = useState({
         noInteraction: true,
+        withInteraction: false,
     });
     const [realDataSelected, setRealDataSelected] = useState(null);
     const [realDataModels, setRealDataModels] = useState({
@@ -180,11 +183,13 @@ export const SimulationFive = () => {
             content: <>
                 <p>
                     After completing this section, you’ll understand how an
-                    interaction between a dummy variable, D, and continuous
-                    variable, X, allows different slopes for D=0 and D=1
-                    groups. You’ll compare this with a no-interaction model,
-                    which assumes parallel regression lines, and interpret how
-                    the difference between the two groups changes with X.
+                    interaction between a dummy variable, {inlineKatex('D')},
+                    and continuous variable, {inlineKatex('X')}, allows
+                    different slopes for {inlineKatex('D=0')} and
+                    {' '}{inlineKatex('D=1')} groups. You’ll compare this with a
+                    no-interaction model, which assumes parallel regression
+                    lines, and interpret how the difference between the two
+                    groups changes with {inlineKatex('X')}.
                 </p>
                 {mkProgressBar()}
             </>
