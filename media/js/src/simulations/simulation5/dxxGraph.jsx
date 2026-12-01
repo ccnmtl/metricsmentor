@@ -53,18 +53,28 @@ const D1_Y = [
 // Regression lines for each model, as [start, end] X and Y values.
 // D=0 is Line A, D=1 is Line B.
 const MODELS = {
+    // Y = 372.98 + 34.27 D + 6.81 X
     noInteraction: {
         title: 'No Interactions',
         lineName: 'No interaction',
+        dash: 'dash',
         lineA: { x: [2.5, 7.5], y: [390.01, 424.06] },
         lineB: { x: [2.5, 7.5], y: [424.28, 458.33] },
+    },
+    // Y = 364.85 + 47.63 D + 8.43 X - 2.63 (D × X)
+    withInteraction: {
+        title: 'With Interactions',
+        lineName: 'With interaction',
+        dash: 'solid',
+        lineA: { x: [2.5, 7.5], y: [385.93, 428.08] },
+        lineB: { x: [2.5, 7.5], y: [426.98, 455.98] },
     },
 };
 
 const MODEL_ORDER = ['noInteraction', 'withInteraction'];
 
 export const DxXGraph = ({ model }) => {
-    const { title, lineName, lineA, lineB } = MODELS[model];
+    const { title, lineName, dash, lineA, lineB } = MODELS[model];
 
     const pointsTrace = (x, y, name, color) => ({
         x, y, name,
@@ -78,7 +88,7 @@ export const DxXGraph = ({ model }) => {
         ...line, name,
         type: 'scatter',
         mode: 'lines',
-        line: { color, width: 3, dash: 'dash' },
+        line: { color, width: 3, dash },
     });
 
     const data = [
@@ -126,7 +136,7 @@ export const DxXGraph = ({ model }) => {
 };
 
 DxXGraph.propTypes = {
-    model: PropTypes.oneOf(['noInteraction']).isRequired,
+    model: PropTypes.oneOf(MODEL_ORDER).isRequired,
 };
 
 // Stacks the graphs for the checked models, no-interaction on top.
@@ -147,14 +157,7 @@ export const DxXGraphs = ({ models }) => {
             {shown.map(m => (
                 <div className="interaction-graphs__item"
                     key={`${m}-${shown.length}`}>
-                    {MODELS[m] ? (
-                        <DxXGraph model={m} />
-                    ) : (
-                        <div className="interaction-graphs__empty"
-                            style={{ height: '100%' }}>
-                            With-interaction graph coming soon
-                        </div>
-                    )}
+                    <DxXGraph model={m} />
                 </div>
             ))}
         </div>
