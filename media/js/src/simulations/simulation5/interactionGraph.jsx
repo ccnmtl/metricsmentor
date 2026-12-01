@@ -100,7 +100,7 @@ export const InteractionGraph = ({ dataset, model, revealed }) => {
             font: { size: 16 },
         },
         xaxis: {
-            title: xTitle,
+            title: { text: xTitle },
             tickvals: [0, 1],
             ticktext: xTicks,
             range: [-0.15, 1.35],
@@ -108,7 +108,7 @@ export const InteractionGraph = ({ dataset, model, revealed }) => {
             automargin: true,
         },
         yaxis: {
-            title: yTitle,
+            title: { text: yTitle },
             range: combinedRange,
             zeroline: false,
             automargin: true,

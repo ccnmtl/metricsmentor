@@ -6,8 +6,8 @@ import dataset from './polynomial.json';
 export const PolynomialGraph = ({
     showDatasets, showRegLine, compareRegLine
 }) => {
-    const xAxis = { title: 'X'};
-    const yAxis = { title: 'Y'};
+    const xAxis = { title: { text: 'X' } };
+    const yAxis = { title: { text: 'Y' } };
 
     const generatePlotData = (i) => {
         const index = dataset['index'];
@@ -86,7 +86,7 @@ export const PolynomialGraph = ({
         <Plot
             data={plotData}
             layout={{
-                title: dataset['title'],
+                title: { text: dataset['title'] },
                 font: { textcase: 'word caps' },
                 xaxis: xAxis,
                 yaxis: yAxis,

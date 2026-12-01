@@ -52,12 +52,12 @@ export const MulticollinearityScatterPlot = ({controls, progress}) => {
         <Plot
             data={data}
             layout={{
-                title: title,
+                title: { text: title },
                 legend: { orientation: 'h', xanchor: 'center',
                     x: 0.5, y: 1.18 },
-                xaxis: { title: xaxis, minallowed: 0},
+                xaxis: { title: { text: xaxis }, minallowed: 0},
                 yaxis: {
-                    title: yaxis,
+                    title: { text: yaxis },
                     scaleratio: 1,
                     minallowed: 0,
                 },

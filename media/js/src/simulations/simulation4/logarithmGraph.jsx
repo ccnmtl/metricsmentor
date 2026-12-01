@@ -30,9 +30,9 @@ export const LogarithmGraph = ({
                     }
                 ]}
                 layout={{
-                    title: 'Logarithms',
-                    xaxis: { title: 'X'},
-                    yaxis: { title: 'Y'},
+                    title: { text: 'Logarithms' },
+                    xaxis: { title: { text: 'X' } },
+                    yaxis: { title: { text: 'Y' } },
                 }}
                 style={{ height: '88%', width: '100%' }}
                 config={{ responsive: true }}
@@ -165,9 +165,9 @@ export const LogarithmGraph = ({
             : `${fitName}`;
 
         const layout = {
-            title: title,
-            xaxis: { title: xAxisTitle, type: xAxisType },
-            yaxis: { title: yAxisTitle, type: yAxisType },
+            title: { text: title },
+            xaxis: { title: { text: xAxisTitle }, type: xAxisType },
+            yaxis: { title: { text: yAxisTitle }, type: yAxisType },
             margin: { t: 60, b: 40, l: 50, r: 20 },
             showlegend: false,
             paper_bgcolor: isHighlighted
