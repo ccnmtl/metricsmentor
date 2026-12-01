@@ -163,32 +163,34 @@ export const ScatterPlot = ({ N, yCorrelation, setAppRvalue,
                     regressionLine,
                 ]}
                 layout={{
-                    title: plotType === '2d'
-                        ? 'Single Variable Linear Regression'
-                        : 'Multi Variable Regression',
+                    title: {
+                        text: plotType === '2d'
+                            ? 'Single Variable Linear Regression'
+                            : 'Multi Variable Regression',
+                    },
                     showlegend: false,
                     ...(plotType === '3d' ? {
                         scene: {
                             xaxis: {
-                                title: 'X1',
+                                title: { text: 'X1' },
                                 dtick: 25,
                             },
                             yaxis: {
-                                title: 'Y',
+                                title: { text: 'Y' },
                                 dtick: 25,
                             },
                             zaxis: {
-                                title: 'X2',
+                                title: { text: 'X2' },
                                 dtick: 25,
                             }
                         }
                     } : {
                         xaxis: {
-                            title: 'Independent Variable X',
+                            title: { text: 'Independent Variable X' },
                             dtick: 25,
                         },
                         yaxis: {
-                            title: 'Dependent Variable Y',
+                            title: { text: 'Dependent Variable Y' },
                             dtick: 25,
                         }
                     }),

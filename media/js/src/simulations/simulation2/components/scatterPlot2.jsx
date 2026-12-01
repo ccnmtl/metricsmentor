@@ -80,11 +80,14 @@ export const ScatterPlot2 = ({controls, data, labelIndex, param, index}) => {
                         lineLabel(line, line.color)),
                 ]}
                 layout={{
-                    title: 'Omitted Variable Bias',
+                    title: { text: 'Omitted Variable Bias' },
                     showlegend: false,
-                    xaxis: { title: labelIndex[index.x_1], minallowed: 0},
+                    xaxis: {
+                        title: { text: labelIndex[index.x_1] },
+                        minallowed: 0,
+                    },
                     yaxis: {
-                        title: labelIndex[index.y],
+                        title: { text: labelIndex[index.y] },
                         scaleratio: 1,
                         minallowed: 0,
                     },
@@ -111,7 +114,7 @@ export const ScatterPlot2 = ({controls, data, labelIndex, param, index}) => {
                     text: ['Choose a dataset to begin'],
                 }]}
                 layout={{
-                    title: 'Omitted Variable Bias',
+                    title: { text: 'Omitted Variable Bias' },
                     showlegend: false,
                     xaxis: { showticklabels: false },
                     yaxis: { showticklabels: false },

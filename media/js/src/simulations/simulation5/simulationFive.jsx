@@ -12,6 +12,7 @@ import {
 import { InteractionsDxXModal } from './interactionDxXmodal';
 import { NoInteractionTable, WithInteractionTable } from './d1xd2Tables';
 import { InteractionGraph, InteractionGraphs } from './interactionGraph';
+import { DxXGraphs } from './dxxGraph';
 import { RealDataD1D2 } from './realDataD1D2';
 import { getRevealedValues } from './d1d2QuizData';
 import { D1xD2Takeaway } from './d1xd2Takeaway';
@@ -421,7 +422,17 @@ export const SimulationFive = () => {
             )}
             {stage === 1 && (
                 <SimulationPanel steps={dXxSteps}
-                    graphContent={<div className="p-4">Interactive Graph</div>}
+                    graphContent={
+                        <div className="p-2 p-lg-4" style={{
+                            height: '100%',
+                            display: 'flex',
+                            flexDirection: 'column',
+                        }}>
+                            {progress[stage] < 1
+                                ? <DxXGraphs models={dxxModels} />
+                                : 'Interactive Graph'}
+                        </div>
+                    }
                     modals={[<InteractionsDxXModal key="dxx-modal" />]}
                 />
             )}

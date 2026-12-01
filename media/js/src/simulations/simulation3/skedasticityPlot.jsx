@@ -117,18 +117,21 @@ export const SkedasticityScatterPlot = ({
                 regressionLine,
             ]}
             layout={{
-                title: (useRealData) ?
-                    'Growth and Number of Assassination Attempts in 1960'
-                    :'Heteroskedasticity',
+                title: {
+                    text: (useRealData)
+                        ? 'Growth and Number of Assassination Attempts in 1960'
+                        : 'Heteroskedasticity',
+                },
                 showlegend: false,
-                xaxis: { title: (useRealData)
-                    ? 'Assassinations'
-                    : 'X',
-                minallowed: 0 },
-                yaxis: { title: (useRealData)
-                    ? 'Growth'
-                    : 'Y',
-                scaleratio: 1, minallowed: 0 },
+                xaxis: {
+                    title: { text: (useRealData) ? 'Assassinations' : 'X' },
+                    minallowed: 0,
+                },
+                yaxis: {
+                    title: { text: (useRealData) ? 'Growth' : 'Y' },
+                    scaleratio: 1,
+                    minallowed: 0,
+                },
                 dragmode: false,
             }}
             useResizeHandler={true}
