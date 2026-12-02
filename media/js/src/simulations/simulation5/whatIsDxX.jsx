@@ -2,6 +2,9 @@ import PropTypes from 'prop-types';
 import { PromptBlock } from '../../PromptBlock';
 import { Katex } from '../../utils/katexComponent';
 import { inlineKatex } from '../../utils/utils';
+import {
+    DxXNoInteractionTable, DxXWithInteractionTable
+} from './dxxTables';
 
 export const WhatIsDxX = ({ checkedModels, setCheckedModels }) => {
 
@@ -89,6 +92,8 @@ export const WhatIsDxX = ({ checkedModels, setCheckedModels }) => {
                         '\\hat{Y} = 372.98 + 34.27 D + 6.81 X'
                     } />
 
+                    <DxXNoInteractionTable />
+
                     <div className='mt-4'><b>Key Points:</b>
                         <ul>
                             <li>
@@ -165,6 +170,8 @@ export const WhatIsDxX = ({ checkedModels, setCheckedModels }) => {
                         '\\hat{Y}_i = 364.85 + 47.63 D_i + 8.43 X_i '
                         + '- 2.63 (D_i \\times X_i)'
                     } />
+
+                    <DxXWithInteractionTable />
 
                     <div className='mt-4'><b>Key Points:</b>
                         <ul>
