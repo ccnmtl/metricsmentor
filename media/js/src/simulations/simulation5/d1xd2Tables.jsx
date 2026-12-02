@@ -87,7 +87,7 @@ export const WithInteractionTable = () => (
     <>
         <h2>With Interaction:</h2>
         <h5>Mean values of <Katex tex={'Y'} /> and varying effect
-            of <Katex tex={'D_1'} /> across values 
+            of <Katex tex={'D_1'} /> across values
             of <Katex tex={'D_2'} />
         </h5>
         <Table

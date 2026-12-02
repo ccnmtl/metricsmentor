@@ -259,8 +259,8 @@ export const WhatIsD1xD2 = ({ checkedModels, setCheckedModels }) => {
                             </li>
                             <li>
                                 DiD = (Treated After − Treated Before) −
-                            (Control After − Control Before)<br />
-                            <Katex tex={'DiD = 42.21 - 29.30 = 12.91' +
+                                (Control After − Control Before)<br />
+                                <Katex tex={'DiD = 42.21 - 29.30 = 12.91' +
                                 ' = \\hat\\beta_3'} />
                             </li>
                             <li>
