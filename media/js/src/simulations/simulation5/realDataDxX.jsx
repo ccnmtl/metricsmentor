@@ -128,8 +128,10 @@ export const RealDataDxX = ({
                         checked={checkedModels.noInteraction}
                         onChange={() => handleCheckbox('noInteraction')}
                     />
-                    <label className="form-check-label"
-                        htmlFor="dxx-real-no-interaction-check">
+                    <label htmlFor="dxx-real-no-interaction-check"
+                        className={'form-check-label'
+                            + (checkedModels.noInteraction
+                                ? ' text-primary' : '')}>
                         No-interaction model
                     </label>
                 </div>
@@ -156,8 +158,10 @@ export const RealDataDxX = ({
                         checked={checkedModels.withInteraction}
                         onChange={() => handleCheckbox('withInteraction')}
                     />
-                    <label className="form-check-label"
-                        htmlFor="dxx-real-with-interaction-check">
+                    <label htmlFor="dxx-real-with-interaction-check"
+                        className={'form-check-label'
+                            + (checkedModels.withInteraction
+                                ? ' text-primary' : '')}>
                         With-interaction model
                     </label>
                 </div>
@@ -229,8 +233,10 @@ export const RealDataDxX = ({
                         checked={checkedModels.noInteraction}
                         onChange={() => handleCheckbox('noInteraction')}
                     />
-                    <label className="form-check-label"
-                        htmlFor="dxx-math-no-interaction-check">
+                    <label htmlFor="dxx-math-no-interaction-check"
+                        className={'form-check-label'
+                            + (checkedModels.noInteraction
+                                ? ' text-primary' : '')}>
                         No-interaction model
                     </label>
                 </div>
@@ -257,8 +263,10 @@ export const RealDataDxX = ({
                         checked={checkedModels.withInteraction}
                         onChange={() => handleCheckbox('withInteraction')}
                     />
-                    <label className="form-check-label"
-                        htmlFor="dxx-math-with-interaction-check">
+                    <label htmlFor="dxx-math-with-interaction-check"
+                        className={'form-check-label'
+                            + (checkedModels.withInteraction
+                                ? ' text-primary' : '')}>
                         With-interaction model
                     </label>
                 </div>

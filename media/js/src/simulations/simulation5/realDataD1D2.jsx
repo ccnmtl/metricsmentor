@@ -153,8 +153,10 @@ export const RealDataD1D2 = ({
                         checked={checkedModels.noInteraction}
                         onChange={() => handleCheckbox('noInteraction')}
                     />
-                    <label className="form-check-label"
-                        htmlFor="d1d2-no-interaction-check">
+                    <label htmlFor="d1d2-no-interaction-check"
+                        className={'form-check-label'
+                            + (checkedModels.noInteraction
+                                ? ' text-primary' : '')}>
                         No-interaction model
                     </label>
                 </div>
@@ -188,8 +190,10 @@ export const RealDataD1D2 = ({
                         checked={checkedModels.withInteraction}
                         onChange={() => handleCheckbox('withInteraction')}
                     />
-                    <label className="form-check-label"
-                        htmlFor="d1d2-with-interaction-check">
+                    <label htmlFor="d1d2-with-interaction-check"
+                        className={'form-check-label'
+                            + (checkedModels.withInteraction
+                                ? ' text-primary' : '')}>
                         With-interaction model
                     </label>
                 </div>
@@ -240,8 +244,10 @@ export const RealDataD1D2 = ({
                         checked={checkedModels.noInteraction}
                         onChange={() => handleCheckbox('noInteraction')}
                     />
-                    <label className="form-check-label"
-                        htmlFor="d1d2-no-interaction-check-2">
+                    <label htmlFor="d1d2-no-interaction-check-2"
+                        className={'form-check-label'
+                            + (checkedModels.noInteraction
+                                ? ' text-primary' : '')}>
                         No-interaction model
                     </label>
                 </div>
@@ -275,8 +281,10 @@ export const RealDataD1D2 = ({
                         checked={checkedModels.withInteraction}
                         onChange={() => handleCheckbox('withInteraction')}
                     />
-                    <label className="form-check-label"
-                        htmlFor="d1d2-with-interaction-check-2">
+                    <label htmlFor="d1d2-with-interaction-check-2"
+                        className={'form-check-label'
+                            + (checkedModels.withInteraction
+                                ? ' text-primary' : '')}>
                         With-interaction model
                     </label>
                 </div>
