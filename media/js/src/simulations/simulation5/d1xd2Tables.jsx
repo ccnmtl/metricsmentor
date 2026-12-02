@@ -5,9 +5,9 @@ import { Table } from '../../Table';
 export const NoInteractionTable = () => (
     <>
         <h2>No-interaction:</h2>
-        <h5>Mean values of Y and Constant Effect of
-            <Katex tex={'D_1'} /> for All Values of
-            <Katex tex={'D_2'} />
+        <h5>Mean values of <Katex tex={'Y'} /> and constant effect
+            of <Katex tex={'D_1'} /> for all values
+            of <Katex tex={'D_2'} />
         </h5>
         <Table
             headers={[
@@ -16,9 +16,9 @@ export const NoInteractionTable = () => (
                 <Katex key="h1" tex={'D_1'} />,
                 <Katex key="h2" tex={'D_2'} />,
                 <Katex key="h3"
-                    tex={'\\bar{y}'} />,
+                    tex={'\\bar{Y}'} />,
                 <Katex key="h4"
-                    tex={'\\bar{y} \\text{ value}'
+                    tex={'\\bar{Y} \\text{ value}'
                     } />,
                 <Katex key="h5" tex={
                     '\\text{Effect of }' +
@@ -97,9 +97,9 @@ export const WithInteractionTable = () => (
                 <Katex key="h1" tex={'D_1'} />,
                 <Katex key="h2" tex={'D_2'} />,
                 <Katex key="h3"
-                    tex={'\\bar{y}'} />,
+                    tex={'\\bar{Y}'} />,
                 <Katex key="h4"
-                    tex={'\\bar{y} \\text{ value}'
+                    tex={'\\bar{Y} \\text{ value}'
                     } />,
                 <Katex key="h5" tex={
                     '\\text{Effect of }' +
@@ -172,7 +172,7 @@ export const DiDSetUpTable = () => (
                 <Katex key="h0"
                     tex={'\\text{Group}'} />,
                 <Katex key="h1" tex={'D_1, D_2'} />,
-                <Katex key="h2" tex={'\\bar{y}'} />
+                <Katex key="h2" tex={'\\bar{Y}'} />
             ]}
             rows={[
                 [
@@ -445,7 +445,7 @@ export const DiDyValueTable = () => (
             headers={[
                 <Katex key="h0"
                     tex={'\\text{Group}'} />,
-                <Katex key="h1" tex={'\\bar{y}\\text{ value}'} />,
+                <Katex key="h1" tex={'\\bar{Y}\\text{ value}'} />,
                 <Katex key="h2" tex={'\\text{Group changes before} ' +
                     '\\to \\text{after}'} />
             ]}
