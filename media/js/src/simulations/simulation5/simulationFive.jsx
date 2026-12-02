@@ -91,9 +91,12 @@ export const SimulationFive = () => {
             variables in a regression. This module explores three types of
             interactions:
             <ul>
-                <li>between two dummy variables (D1D2),</li>
-                <li>between a dummy and a continuous variable (DX), and</li>
-                <li>between two continuous variables (X1X2).</li>
+                <li>between two dummy variables
+                    ({inlineKatex('D_1 \\times D_2')}),</li>
+                <li>between a dummy and a continuous variable
+                    ({inlineKatex('D \\times X')}), and</li>
+                <li>between two continuous variables
+                    ({inlineKatex('X_1 \\times X_2')}).</li>
             </ul>
             {mkModuleBtns()}
         </>
@@ -107,9 +110,10 @@ export const SimulationFive = () => {
             title: 'Learning objectives: D1 × D2 interactions',
             content: <>
                 <p>
-                After completing this section you will understand differences
-                    in differences estimator and evaluate the mean difference in
-                    the dependent variable for 4 groups rather than 2 at a time.
+                After completing this section, you will be able to compare the
+                mean outcomes of four groups, use those comparisons to derive
+                the {inlineKatex('D_1 \\times D_2')} interaction term,
+                and interpret it as the difference-in-differences estimator.
                 </p>
                 {mkProgressBar()}
             </>
