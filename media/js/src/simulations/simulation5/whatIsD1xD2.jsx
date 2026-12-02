@@ -24,22 +24,22 @@ export const WhatIsD1xD2 = ({ checkedModels, setCheckedModels }) => {
     return (
         <>
             <div className="mb-3">
-                Interactions between two dummies have two separate use cases:
+                Interactions between two dummies have two uses:
                 <ul>
                     <li>
-                        Creating differences in differences estimator to measure
-                        the impact of a treatment.
+                        Allowing the regression to estimate a separate mean
+                        outcome for each of the four groups formed by two
+                        binary variables.
                     </li>
                     <li>
-                        Creating 4 groups, that are combinations of 2 binary
-                        variables, as long as there is an interaction term.
+                        Calculating the difference in differences (DiD)
+                        estimator to measure the effect of a treatment.
                     </li>
                 </ul>
             </div>
             <PromptBlock
                 text="First, take a moment to review the basic concepts relevant
-                to interaction of variables. This will help you continue
-                with these activities" />
+                to interaction of variables." />
 
             <button
                 className="btn btn-sm btn-primary mb-4"
