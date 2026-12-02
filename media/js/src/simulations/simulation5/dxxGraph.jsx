@@ -1,5 +1,8 @@
 import PropTypes from 'prop-types';
 import Plot from 'react-plotly.js';
+import {
+    MALE_AGE, MALE_LN_EARNINGS, FEMALE_AGE, FEMALE_LN_EARNINGS
+} from './dxxEarningsData';
 
 const COLOR_D0 = '#3399ff';
 const COLOR_D1 = '#ff6633';
@@ -50,63 +53,103 @@ const D1_Y = [
     487.87219, 409.36203,
 ];
 
-// Regression lines for each model, as [start, end] X and Y values.
-// D=0 is Line A, D=1 is Line B.
-const MODELS = {
-    // Y = 372.98 + 34.27 D + 6.81 X
+const MODEL_ORDER = ['noInteraction', 'withInteraction'];
+
+const MODEL_STYLES = {
     noInteraction: {
         title: 'No Interactions',
         lineName: 'No interaction',
         dash: 'dash',
-        lineA: { x: [2.5, 7.5], y: [390.01, 424.06] },
-        lineB: { x: [2.5, 7.5], y: [424.28, 458.33] },
     },
-    // Y = 364.85 + 47.63 D + 8.43 X - 2.63 (D × X)
     withInteraction: {
         title: 'With Interactions',
         lineName: 'With interaction',
         dash: 'solid',
-        lineA: { x: [2.5, 7.5], y: [385.93, 428.08] },
-        lineB: { x: [2.5, 7.5], y: [426.98, 455.98] },
     },
 };
 
-const MODEL_ORDER = ['noInteraction', 'withInteraction'];
+// Each dataset has its points for the two groups (group 0 and group 1),
+// axis titles, and per-model regression lines as [start, end] X and Y
+// values. Group 0 is Line A, group 1 is Line B.
+const DATASETS = {
+    // Learning segment: simulated data.
+    learning: {
+        xTitle: 'X',
+        yTitle: 'Mean of Y',
+        groupLabels: ['D=0', 'D=1'],
+        points: [{ x: D0_X, y: D0_Y }, { x: D1_X, y: D1_Y }],
+        lines: {
+            // Y = 372.98 + 34.27 D + 6.81 X
+            noInteraction: [
+                { x: [2.5, 7.5], y: [390.01, 424.06] },
+                { x: [2.5, 7.5], y: [424.28, 458.33] },
+            ],
+            // Y = 364.85 + 47.63 D + 8.43 X - 2.63 (D × X)
+            withInteraction: [
+                { x: [2.5, 7.5], y: [385.93, 428.08] },
+                { x: [2.5, 7.5], y: [426.98, 455.98] },
+            ],
+        },
+    },
+    // Real dataset: Earnings vs. Age by Sex.
+    earnings: {
+        xTitle: 'Age',
+        yTitle: 'ln(Earnings)',
+        groupLabels: ['Female=0', 'Female=1'],
+        points: [
+            { x: MALE_AGE, y: MALE_LN_EARNINGS },
+            { x: FEMALE_AGE, y: FEMALE_LN_EARNINGS },
+        ],
+        lines: {
+            // ln(Earnings) = 9.849 - 0.330 Female + 0.028 Age
+            noInteraction: [
+                { x: [19, 58], y: [10.381, 11.473] },
+                { x: [19, 58], y: [10.051, 11.143] },
+            ],
+            // ln(Earnings) = 9.516 + 0.339 Female + 0.037 Age
+            //     - 0.018 (Female × Age)
+            withInteraction: [
+                { x: [19, 58], y: [10.219, 11.662] },
+                { x: [19, 58], y: [10.216, 10.957] },
+            ],
+        },
+    },
+};
 
-export const DxXGraph = ({ model }) => {
-    const { title, lineName, dash, lineA, lineB } = MODELS[model];
+const GROUP_COLORS = [COLOR_D0, COLOR_D1];
 
-    const pointsTrace = (x, y, name, color) => ({
-        x, y, name,
+export const DxXGraph = ({ dataset, model }) => {
+    const { xTitle, yTitle, groupLabels, points, lines } = DATASETS[dataset];
+    const { title, lineName, dash } = MODEL_STYLES[model];
+
+    const pointsTrace = (i) => ({
+        ...points[i],
+        name: groupLabels[i],
         type: 'scatter',
         mode: 'markers',
-        marker: { color, size: 7 },
+        marker: { color: GROUP_COLORS[i], size: 7 },
     });
 
     // The line's start and end points are not shown, only the line.
-    const lineTrace = (line, name, color) => ({
-        ...line, name,
+    const lineTrace = (i) => ({
+        ...lines[model][i],
+        name: `${lineName}, ${groupLabels[i]}`,
         type: 'scatter',
         mode: 'lines',
-        line: { color, width: 3, dash },
+        line: { color: GROUP_COLORS[i], width: 3, dash },
     });
 
-    const data = [
-        pointsTrace(D0_X, D0_Y, 'D=0', COLOR_D0),
-        pointsTrace(D1_X, D1_Y, 'D=1', COLOR_D1),
-        lineTrace(lineA, `${lineName}, D=0`, COLOR_D0),
-        lineTrace(lineB, `${lineName}, D=1`, COLOR_D1),
-    ];
+    const data = [pointsTrace(0), pointsTrace(1), lineTrace(0), lineTrace(1)];
 
     const layout = {
         title: { text: title, font: { size: 16 } },
         xaxis: {
-            title: { text: 'X' },
+            title: { text: xTitle },
             zeroline: false,
             automargin: true,
         },
         yaxis: {
-            title: { text: 'Mean of Y' },
+            title: { text: yTitle },
             zeroline: false,
             automargin: true,
         },
@@ -136,11 +179,12 @@ export const DxXGraph = ({ model }) => {
 };
 
 DxXGraph.propTypes = {
+    dataset: PropTypes.oneOf(Object.keys(DATASETS)).isRequired,
     model: PropTypes.oneOf(MODEL_ORDER).isRequired,
 };
 
 // Stacks the graphs for the checked models, no-interaction on top.
-export const DxXGraphs = ({ models }) => {
+export const DxXGraphs = ({ dataset, models }) => {
     const shown = MODEL_ORDER.filter(m => models[m]);
 
     if (shown.length === 0) {
@@ -156,8 +200,8 @@ export const DxXGraphs = ({ models }) => {
             (shown.length > 1 ? ' interaction-graphs--multi' : '')}>
             {shown.map(m => (
                 <div className="interaction-graphs__item"
-                    key={`${m}-${shown.length}`}>
-                    <DxXGraph model={m} />
+                    key={`${dataset}-${m}-${shown.length}`}>
+                    <DxXGraph dataset={dataset} model={m} />
                 </div>
             ))}
         </div>
@@ -165,6 +209,7 @@ export const DxXGraphs = ({ models }) => {
 };
 
 DxXGraphs.propTypes = {
+    dataset: PropTypes.oneOf(Object.keys(DATASETS)).isRequired,
     models: PropTypes.shape({
         noInteraction: PropTypes.bool,
         withInteraction: PropTypes.bool,

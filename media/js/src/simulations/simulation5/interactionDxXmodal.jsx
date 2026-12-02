@@ -26,3 +26,13 @@ export const InteractionsDxXModal = () => {
         />
     );
 };
+
+export const EquationsCoefficientsDxXModal = () => {
+    return (
+        <GenericModal
+            modalId="equationsCoefficientsDxXModal"
+            title="Equations and Coefficients"
+            bodyContent={<p>TBD</p>}
+        />
+    );
+};
