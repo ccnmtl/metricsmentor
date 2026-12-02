@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { Katex } from '../../utils/katexComponent';
 import { Table } from '../../Table';
 
@@ -121,4 +122,84 @@ export const MathScoreWithInteractionTable = () => (
             ],
         ]}
     />
+);
+
+const SlopeFormula = ({ before, slope }) => (
+    <>
+        <Katex tex={before} />{' '}
+        <Katex className="hi-val" tex={slope} />
+        <Katex tex={'X_i'} />
+    </>
+);
+
+SlopeFormula.propTypes = {
+    before: PropTypes.string.isRequired,
+    slope: PropTypes.string.isRequired,
+};
+
+// Learning segment: simulated D × X data.
+export const DxXNoInteractionTable = () => (
+    <>
+        <p className="fw-bold mt-4">No-interaction-Table:</p>
+        <Table
+            tableClass="text-center"
+            headers={[
+                <Katex key="h1" tex={'D'} />,
+                <Katex key="h2" tex={'\\hat{Y}'} />,
+                '',
+            ]}
+            rows={[
+                [
+                    {content: '0', isHeader: true},
+                    {content: <Katex tex={
+                        '\\hat\\beta_0 + \\hat\\beta_2 X_i'} />},
+                    {content: <SlopeFormula
+                        before={'\\hat{Y} = 372.98 +'} slope="6.81" />},
+                ],
+                [
+                    {content: '1', isHeader: true},
+                    {content: <Katex tex={
+                        '\\hat\\beta_0 + \\hat\\beta_1 '
+                        + '+ \\hat\\beta_2 X_i'} />},
+                    {content: <SlopeFormula
+                        before={'\\hat{Y} = (372.98 + 34.27) + 6.81 X_i'
+                            + ' = 407.25 +'}
+                        slope="6.81" />},
+                ],
+            ]}
+        />
+    </>
+);
+
+export const DxXWithInteractionTable = () => (
+    <>
+        <p className="fw-bold mt-4">With-interaction-Table:</p>
+        <Table
+            tableClass="text-center"
+            headers={[
+                <Katex key="h1" tex={'D'} />,
+                <Katex key="h2" tex={'\\hat{Y}'} />,
+                '',
+            ]}
+            rows={[
+                [
+                    {content: '0', isHeader: true},
+                    {content: <Katex tex={
+                        '\\hat\\beta_0 + \\hat\\beta_2 X_i'} />},
+                    {content: <SlopeFormula
+                        before={'\\hat{Y} = 364.85 +'} slope="8.43" />},
+                ],
+                [
+                    {content: '1', isHeader: true},
+                    {content: <Katex tex={
+                        '(\\hat\\beta_0 + \\hat\\beta_1) + '
+                        + '(\\hat\\beta_2 + \\hat\\beta_3) X_i'} />},
+                    {content: <SlopeFormula
+                        before={'\\hat{Y} = (364.85 + 47.63) '
+                            + '+ (8.43 - 2.63) X_i = 412.48 +'}
+                        slope="5.80" />},
+                ],
+            ]}
+        />
+    </>
 );
