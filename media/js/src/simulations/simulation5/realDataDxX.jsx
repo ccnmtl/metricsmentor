@@ -1,7 +1,10 @@
+import { useCallback, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { PromptBlock } from '../../PromptBlock';
 import { Katex } from '../../utils/katexComponent';
-import { inlineKatex } from '../../utils/utils';
+import { inlineKatex, scrollTo } from '../../utils/utils';
+import { D1D2Quizzes } from './d1d2QuizData';
+import { DXX_QUIZ_DATA } from './dxxQuizData';
 import {
     EarningsNoInteractionTable, EarningsWithInteractionTable,
     MathScoreNoInteractionTable, MathScoreWithInteractionTable
@@ -30,12 +33,33 @@ const ASEC_URL = 'https://www.census.gov/data/datasets/time-series/demo/cps/'
 const PISA_URL = 'https://doi.org/10.1787/53f23881-en';
 
 export const RealDataDxX = ({
-    selected, setSelected, checkedModels, setCheckedModels
+    selected, setSelected, checkedModels, setCheckedModels,
+    submissionId, completedDatasets, setCompletedDatasets
 }) => {
     const handleDataset = (idx) => {
         setSelected(idx);
         setCheckedModels({ noInteraction: true, withInteraction: false });
     };
+
+    // After finishing a dataset, clear the choice so the learner can pick
+    // another one (or redo this one from the start).
+    const continuedRef = useRef(false);
+    const handleContinue = () => {
+        continuedRef.current = true;
+        setSelected(null);
+    };
+
+    useEffect(() => {
+        if (continuedRef.current && selected === null) {
+            continuedRef.current = false;
+            scrollTo('dxx-choose-dataset');
+        }
+    }, [selected]);
+
+    const handleComplete = useCallback((idx) => {
+        setCompletedDatasets(prev =>
+            prev.includes(idx) ? prev : [...prev, idx]);
+    }, [setCompletedDatasets]);
 
     const handleCheckbox = (model) => {
         setCheckedModels(prev => ({
@@ -67,12 +91,25 @@ export const RealDataDxX = ({
                         />
                         <label htmlFor={dataset.id}
                             className="form-check-label pb-2 me-2">
-                            <p className="mb-0">{dataset.name}</p>
+                            <p className="mb-0 d-flex align-items-center">
+                                {dataset.name}
+                                {completedDatasets.includes(i) && (
+                                    <span className="ms-2 status-checkmark">
+                                        &#10003;
+                                    </span>
+                                )}
+                            </p>
                             <p className="mb-0">{dataset.description}</p>
                         </label>
                     </li>
                 ))}
             </ul>
+            {selected === null && completedDatasets.length > 0 && (
+                <p className="fw-bold">
+                    You can analyze another dataset, or proceed to Takeaway
+                    questions.
+                </p>
+            )}
             <PromptBlock text={<>
                 Review the regression equation forms and coefficients. This may
                 help as you continue with your analysis.
@@ -286,6 +323,20 @@ export const RealDataDxX = ({
                     <div className="dataset-variable-item" />
                 )}
             </>}
+            {/* Quizzes for both datasets stay mounted so progress is kept
+                when switching between datasets. */}
+            {selected !== null && DXX_DATASETS.map((dataset, i) => (
+                <div key={dataset.id}
+                    className={selected === i ? '' : 'd-none'}>
+                    <D1D2Quizzes
+                        quizData={DXX_QUIZ_DATA}
+                        datasetIdx={i}
+                        submissionId={submissionId}
+                        onComplete={handleComplete}
+                        onContinue={handleContinue}
+                    />
+                </div>
+            ))}
         </>
     );
 };
@@ -298,4 +349,7 @@ RealDataDxX.propTypes = {
         withInteraction: PropTypes.bool,
     }).isRequired,
     setCheckedModels: PropTypes.func.isRequired,
+    submissionId: PropTypes.number,
+    completedDatasets: PropTypes.arrayOf(PropTypes.number).isRequired,
+    setCompletedDatasets: PropTypes.func.isRequired,
 };

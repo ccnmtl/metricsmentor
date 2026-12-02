@@ -58,10 +58,6 @@ export const RealDataD1D2 = ({
             prev.includes(idx) ? prev : [...prev, idx]);
     }, [setCompletedDatasets]);
 
-    const handleShowModel = useCallback((model) => {
-        setCheckedModels(prev => ({ ...prev, [model]: true }));
-    }, [setCheckedModels]);
-
     const handleCheckbox = (model) => {
         setCheckedModels(prev => ({
             ...prev,
@@ -315,7 +311,6 @@ export const RealDataD1D2 = ({
                         submissionId={submissionId}
                         onComplete={handleComplete}
                         onProgress={onQuizProgress}
-                        onShowModel={handleShowModel}
                         onContinue={handleContinue}
                     />
                 </div>
