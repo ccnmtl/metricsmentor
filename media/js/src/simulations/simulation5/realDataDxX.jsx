@@ -3,7 +3,8 @@ import { PromptBlock } from '../../PromptBlock';
 import { Katex } from '../../utils/katexComponent';
 import { inlineKatex } from '../../utils/utils';
 import {
-    EarningsNoInteractionTable, EarningsWithInteractionTable
+    EarningsNoInteractionTable, EarningsWithInteractionTable,
+    MathScoreNoInteractionTable, MathScoreWithInteractionTable
 } from './dxxTables';
 
 export const DXX_DATASETS = [
@@ -26,6 +27,7 @@ export const DXX_DATASETS = [
 
 const ASEC_URL = 'https://www.census.gov/data/datasets/time-series/demo/cps/'
     + 'cps-asec.2025.html#list-tab-165711867';
+const PISA_URL = 'https://doi.org/10.1787/53f23881-en';
 
 export const RealDataDxX = ({
     selected, setSelected, checkedModels, setCheckedModels
@@ -170,6 +172,107 @@ export const RealDataDxX = ({
                             + '- 0.018\\,(\\text{Female} \\times \\text{Age})'
                         } />
                         <EarningsWithInteractionTable />
+                    </div>
+                ) : (
+                    <div className="dataset-variable-item" />
+                )}
+            </>}
+            {selected === 1 && <>
+                <h3 className="pt-3">
+                    Math Score vs. Student-Teacher Ratio by OECD country
+                    membership
+                </h3>
+                <p>
+                    This dataset contains country-level observations on student
+                    mathematics performance and school resource variables drawn
+                    from the OECD’s 2022 Programme for International Student
+                    Assessment (PISA), allowing for comparison of how
+                    student-teacher ratios relate to math achievement across
+                    OECD member and non-member countries.
+                </p>
+                <p>
+                    <b>Source:</b> OECD. (2023). PISA 2022 Results: The State
+                    of Learning and Equity in Education (Vol. I). OECD
+                    Publishing.{' '}
+                    <a href={PISA_URL} target="_blank" rel="noreferrer">
+                        {PISA_URL}
+                    </a>
+                </p>
+                <PromptBlock list={[
+                    'Select each case and compare the equations, tables, and '
+                    + 'graphs.',
+                    'Notice the intercepts, slopes, and the predicted gap '
+                    + 'between the two regression lines.',
+                ]} />
+                <p>
+                    <b>Variables:</b>
+                </p>
+                <p className="mb-1">For this dataset:</p>
+                <ul className="list-unstyled ms-3">
+                    <li>
+                        {inlineKatex('\\text{MathScore}')}: Test score points
+                    </li>
+                    <li>{inlineKatex('\\text{STR}')}: Student-teacher-ratio</li>
+                    <li>
+                        {inlineKatex('\\text{OECD}=1')}: OECD nations
+                        (Organisation for Economic Co-operation and
+                        Development)
+                    </li>
+                    <li>{inlineKatex('\\text{OECD}=0')}: Non-OECD nations</li>
+                </ul>
+
+                <div className="form-check mt-3">
+                    <input
+                        className="form-check-input"
+                        type="checkbox"
+                        id="dxx-math-no-interaction-check"
+                        checked={checkedModels.noInteraction}
+                        onChange={() => handleCheckbox('noInteraction')}
+                    />
+                    <label className="form-check-label"
+                        htmlFor="dxx-math-no-interaction-check">
+                        No-interaction model
+                    </label>
+                </div>
+                {checkedModels.noInteraction ? (
+                    <div className="ps-4 mt-2 mb-3 dataset-variable-item">
+                        <p className='fw-bold'>Resulting regression equation,
+                            no-interaction:
+                        </p>
+                        <Katex tex={
+                            '\\widehat{\\text{MathScore}} = 499.780 '
+                            + '+ 43.494\\,\\text{OECD} - 4.740\\,\\text{STR}'
+                        } />
+                        <MathScoreNoInteractionTable />
+                    </div>
+                ) : (
+                    <div className="dataset-variable-item" />
+                )}
+
+                <div className="form-check mt-3">
+                    <input
+                        className="form-check-input"
+                        type="checkbox"
+                        id="dxx-math-with-interaction-check"
+                        checked={checkedModels.withInteraction}
+                        onChange={() => handleCheckbox('withInteraction')}
+                    />
+                    <label className="form-check-label"
+                        htmlFor="dxx-math-with-interaction-check">
+                        With-interaction model
+                    </label>
+                </div>
+                {checkedModels.withInteraction ? (
+                    <div className="ps-4 mt-2 mb-3 dataset-variable-item">
+                        <p className='fw-bold'>Resulting regression equation,
+                            with-interaction:
+                        </p>
+                        <Katex tex={
+                            '\\widehat{\\text{MathScore}} = 505.473 '
+                            + '+ 24.590\\,\\text{OECD} - 5.026\\,\\text{STR} '
+                            + '+ 1.175\\,(\\text{OECD} \\times \\text{STR})'
+                        } />
+                        <MathScoreWithInteractionTable />
                     </div>
                 ) : (
                     <div className="dataset-variable-item" />

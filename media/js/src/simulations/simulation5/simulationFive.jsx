@@ -409,7 +409,7 @@ export const SimulationFive = () => {
                                     height: '100%',
                                     justifyContent: 'center',
                                 }}>
-                                    Pick A Dataset
+                                    Choose a dataset to begin
                                 </div>
                             ) : (
                                 <>
@@ -443,6 +443,9 @@ export const SimulationFive = () => {
                                     models={dxxModels} />
                             ) : dxxRealDataSelected === 0 ? (
                                 <DxXGraphs dataset="earnings"
+                                    models={dxxRealDataModels} />
+                            ) : dxxRealDataSelected === 1 ? (
+                                <DxXGraphs dataset="mathScore"
                                     models={dxxRealDataModels} />
                             ) : dxxRealDataSelected === null && (
                                 <div className="interaction-graphs__empty">
