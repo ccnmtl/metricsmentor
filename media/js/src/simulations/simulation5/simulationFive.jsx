@@ -9,11 +9,14 @@ import { WhatIsDxX } from './whatIsDxX';
 import {
     InteractionsD1D2Modal, EquationsCoefficientsD1D2Modal
 } from './interactionD1D2modal';
-import { InteractionsDxXModal } from './interactionDxXmodal';
+import {
+    InteractionsDxXModal, EquationsCoefficientsDxXModal
+} from './interactionDxXmodal';
 import { NoInteractionTable, WithInteractionTable } from './d1xd2Tables';
 import { InteractionGraph, InteractionGraphs } from './interactionGraph';
 import { DxXGraphs } from './dxxGraph';
 import { RealDataD1D2 } from './realDataD1D2';
+import { RealDataDxX } from './realDataDxX';
 import { getRevealedValues } from './d1d2QuizData';
 import { D1xD2Takeaway } from './d1xd2Takeaway';
 
@@ -29,6 +32,11 @@ export const SimulationFive = () => {
         effectsDiD: false,
     });
     const [dxxModels, setDxxModels] = useState({
+        noInteraction: true,
+        withInteraction: false,
+    });
+    const [dxxRealDataSelected, setDxxRealDataSelected] = useState(null);
+    const [dxxRealDataModels, setDxxRealDataModels] = useState({
         noInteraction: true,
         withInteraction: false,
     });
@@ -220,12 +228,14 @@ export const SimulationFive = () => {
                 headerId: 'applyDxX',
                 title: 'Real dataset problem',
                 content: <>
-                    <p>
-                        Pellentesque habitant morbi tristique senectus et netus
-                        et malesuada fames ac turpis egestas. Vestibulum tortor
-                        quam, feugiat vitae, ultricies eget, tempor sit amet,
-                        ante.
-                    </p>
+                    {progress[stage] === 1 && (
+                        <RealDataDxX
+                            selected={dxxRealDataSelected}
+                            setSelected={setDxxRealDataSelected}
+                            checkedModels={dxxRealDataModels}
+                            setCheckedModels={setDxxRealDataModels}
+                        />
+                    )}
                     <StepProgressButton
                         progress={progress}
                         stage={stage}
@@ -428,12 +438,24 @@ export const SimulationFive = () => {
                             display: 'flex',
                             flexDirection: 'column',
                         }}>
-                            {progress[stage] < 1
-                                ? <DxXGraphs models={dxxModels} />
-                                : 'Interactive Graph'}
+                            {progress[stage] < 1 ? (
+                                <DxXGraphs dataset="learning"
+                                    models={dxxModels} />
+                            ) : dxxRealDataSelected === 0 ? (
+                                <DxXGraphs dataset="earnings"
+                                    models={dxxRealDataModels} />
+                            ) : dxxRealDataSelected === null && (
+                                <div className="interaction-graphs__empty">
+                                    Choose a dataset to begin
+                                </div>
+                            )}
                         </div>
                     }
-                    modals={[<InteractionsDxXModal key="dxx-modal" />]}
+                    modals={[
+                        <InteractionsDxXModal key="dxx-modal" />,
+                        <EquationsCoefficientsDxXModal
+                            key="dxx-equations-modal" />,
+                    ]}
                 />
             )}
             {stage === 2 && (
