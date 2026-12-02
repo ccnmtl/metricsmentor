@@ -205,7 +205,7 @@ export const InteractionGraphs = ({ dataset, models, revealed }) => {
     if (shown.length === 0) {
         return (
             <div className="interaction-graphs__empty">
-                Select a model to see its graph
+                Choose a dataset to begin
             </div>
         );
     }

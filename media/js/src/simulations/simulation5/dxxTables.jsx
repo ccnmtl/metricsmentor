@@ -61,3 +61,64 @@ export const EarningsWithInteractionTable = () => (
         ]}
     />
 );
+
+const MATH_SCORE = '\\widehat{\\text{MathScore}}';
+
+export const MathScoreNoInteractionTable = () => (
+    <Table
+        tableClass="text-center"
+        headers={[
+            <Katex key="h1" tex={'\\text{OECD}'} />,
+            <Katex key="h2" tex={'\\text{MathScore}'} />,
+            '',
+        ]}
+        rows={[
+            [
+                {content: '0', isHeader: true},
+                {content: <Katex tex={
+                    '\\hat\\beta_0 + \\hat\\beta_2 \\text{STR}'} />},
+                {content: <Katex tex={
+                    `${MATH_SCORE} = 499.780 - 4.740\\,\\text{STR}`} />},
+            ],
+            [
+                {content: '1', isHeader: true},
+                {content: <Katex tex={
+                    '\\hat\\beta_0 + \\hat\\beta_1 + \\hat\\beta_2 '
+                    + '\\text{STR}'} />},
+                {content: <Katex tex={
+                    `${MATH_SCORE} = (499.780 + 43.494) - 4.740\\,\\text{STR}`
+                    + ' = 543.274 - 4.740\\,\\text{STR}'} />},
+            ],
+        ]}
+    />
+);
+
+export const MathScoreWithInteractionTable = () => (
+    <Table
+        tableClass="text-center"
+        headers={[
+            <Katex key="h1" tex={'\\text{OECD}'} />,
+            <Katex key="h2" tex={'\\text{MathScore}'} />,
+            '',
+        ]}
+        rows={[
+            [
+                {content: '0', isHeader: true},
+                {content: <Katex tex={
+                    '\\hat\\beta_0 + \\hat\\beta_2 \\text{STR}'} />},
+                {content: <Katex tex={
+                    `${MATH_SCORE} = 505.473 - 5.026\\,\\text{STR}`} />},
+            ],
+            [
+                {content: '1', isHeader: true},
+                {content: <Katex tex={
+                    '(\\hat\\beta_0 + \\hat\\beta_1) + '
+                    + '(\\hat\\beta_2 + \\hat\\beta_3) \\text{STR}'} />},
+                {content: <Katex tex={
+                    `${MATH_SCORE} = (505.473 + 24.590) + `
+                    + '(-5.026 + 1.175)\\,\\text{STR} '
+                    + '= 530.063 - 3.851\\,\\text{STR}'} />},
+            ],
+        ]}
+    />
+);

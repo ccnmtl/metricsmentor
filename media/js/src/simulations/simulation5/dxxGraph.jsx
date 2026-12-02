@@ -3,6 +3,9 @@ import Plot from 'react-plotly.js';
 import {
     MALE_AGE, MALE_LN_EARNINGS, FEMALE_AGE, FEMALE_LN_EARNINGS
 } from './dxxEarningsData';
+import {
+    NON_OECD_STR, NON_OECD_MATH_SCORE, OECD_STR, OECD_MATH_SCORE
+} from './dxxMathScoreData';
 
 const COLOR_D0 = '#3399ff';
 const COLOR_D1 = '#ff6633';
@@ -114,6 +117,29 @@ const DATASETS = {
             ],
         },
     },
+    // Real dataset: Math Score vs. Student-Teacher Ratio by OECD membership.
+    mathScore: {
+        xTitle: 'STR',
+        yTitle: 'MathScore',
+        groupLabels: ['OECD=0', 'OECD=1'],
+        points: [
+            { x: NON_OECD_STR, y: NON_OECD_MATH_SCORE },
+            { x: OECD_STR, y: OECD_MATH_SCORE },
+        ],
+        lines: {
+            // MathScore = 499.780 + 43.494 OECD - 4.740 STR
+            noInteraction: [
+                { x: [8, 43], y: [461.860, 295.960] },
+                { x: [8, 43], y: [505.354, 339.454] },
+            ],
+            // MathScore = 505.473 + 24.590 OECD - 5.026 STR
+            //     + 1.175 (OECD × STR)
+            withInteraction: [
+                { x: [8, 43], y: [465.265, 289.355] },
+                { x: [8, 43], y: [499.255, 364.470] },
+            ],
+        },
+    },
 };
 
 const GROUP_COLORS = [COLOR_D0, COLOR_D1];
@@ -190,7 +216,7 @@ export const DxXGraphs = ({ dataset, models }) => {
     if (shown.length === 0) {
         return (
             <div className="interaction-graphs__empty">
-                Select a model to see its graph
+                Choose a dataset to begin
             </div>
         );
     }
