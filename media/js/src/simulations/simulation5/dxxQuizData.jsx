@@ -37,7 +37,7 @@ export const DXX_QUIZ_DATA = {
             incorrectFeedback: {
                 0: 'Without the interaction term, you only know the intercept '
                     + 'difference. What do the slope coefficients for both '
-                    + 'regression tell you?',
+                    + 'regressions tell you?',
                 1: 'Compare the age coefficients for both groups. Consider '
                     + 'whether lines with those slopes move farther apart as '
                     + 'age increases.',
@@ -69,6 +69,72 @@ export const DXX_QUIZ_DATA = {
                     + 'negative or positive, and what does that tell you?',
             },
             questionNumber: 33,
+        },
+    ],
+    // Math Score vs. Student-Teacher Ratio by OECD country membership
+    1: [
+        {
+            question: 'Using the regression without the interaction term, is '
+                + 'it possible to detect the slope difference between OECD '
+                + 'countries and the other countries?',
+            options: ['Yes', 'No', 'Uncertain'],
+            correctAnswerIndex: 1,
+            correctFeedback: 'Without the interaction term, there is no way '
+                + 'to identify the slope difference.',
+            incorrectFeedback: {
+                0: 'Without the interaction term, you only know the intercept '
+                    + 'difference. What do the slope coefficients for both '
+                    + 'regressions tell you?',
+                2: 'Without the interaction term, you only know the intercept '
+                    + 'difference. What do the slope coefficients for both '
+                    + 'regressions tell you?',
+            },
+            questionNumber: 41,
+        },
+        {
+            question: 'In the with-interaction model, which group has the '
+                + 'larger predicted drop in math score when the ratio '
+                + 'increases by one student per teacher?',
+            options: [
+                'OECD countries',
+                'Both groups have the same predicted drop',
+                'Non-OECD countries',
+            ],
+            correctAnswerIndex: 2,
+            correctFeedback: <p className="mb-0">
+                The effect of {inlineKatex('\\text{STR}')} on
+                {' '}{inlineKatex('\\text{MathScore}')} is negative, the
+                predicted score falls by 5.026 points for non-OECD countries
+                and 3.851 points for OECD countries. Therefore the drop is
+                larger for non-OECD countries than for OECD countries.
+            </p>,
+            incorrectFeedback: {
+                0: 'From the equation, which regression is declining faster, '
+                    + 'OECD or non-OECD?',
+                1: 'From the equation, which regression is declining faster, '
+                    + 'OECD or non-OECD, or are they the same?',
+            },
+            questionNumber: 42,
+        },
+        {
+            question: 'With the interaction term, is the math score gap '
+                + 'between OECD countries and non-OECD countries narrowing or '
+                + 'widening as student teacher ratio increases?',
+            options: ['The gap widens', 'The gap narrows', 'Uncertain'],
+            correctAnswerIndex: 0,
+            correctFeedback: 'OECD intercept is higher, and both regressions '
+                + 'are negatively sloped. Since the slope difference between '
+                + 'OECD and non-OECD is positive, the non-OECD slope is '
+                + 'steeper. Therefore, the gap must be widening.',
+            incorrectFeedback: {
+                1: 'Look at the intercepts, which regression is starting at a '
+                    + 'higher point, and then look at the slope difference '
+                    + 'between the two regressions.',
+                2: 'Look at the intercepts, which regression is starting at a '
+                    + 'higher point, and then look at the slope difference '
+                    + 'between the two regressions.',
+            },
+            questionNumber: 43,
         },
     ],
 };
