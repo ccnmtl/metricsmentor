@@ -36,6 +36,7 @@ export const SimulationFive = () => {
         withInteraction: false,
     });
     const [dxxRealDataSelected, setDxxRealDataSelected] = useState(null);
+    const [dxxRealDataCompleted, setDxxRealDataCompleted] = useState([]);
     const [dxxRealDataModels, setDxxRealDataModels] = useState({
         noInteraction: true,
         withInteraction: false,
@@ -238,16 +239,22 @@ export const SimulationFive = () => {
                             setSelected={setDxxRealDataSelected}
                             checkedModels={dxxRealDataModels}
                             setCheckedModels={setDxxRealDataModels}
+                            submissionId={submissionId}
+                            completedDatasets={dxxRealDataCompleted}
+                            setCompletedDatasets={setDxxRealDataCompleted}
                         />
                     )}
-                    <StepProgressButton
-                        progress={progress}
-                        stage={stage}
-                        setProgress={setProgress}
-                        continueLabel="Continue »"
-                        reviewLabel="Review »"
-                        progressNumber={2}
-                    />
+                    {(dxxRealDataCompleted.length > 0 || progress[stage] > 1)
+                        && (
+                            <StepProgressButton
+                                progress={progress}
+                                stage={stage}
+                                setProgress={setProgress}
+                                continueLabel="Continue to Takeaway »"
+                                reviewLabel="Review »"
+                                progressNumber={2}
+                            />
+                        )}
                 </>
             }]
             : []),

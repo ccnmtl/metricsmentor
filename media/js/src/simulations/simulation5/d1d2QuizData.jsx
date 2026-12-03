@@ -50,9 +50,7 @@ export const D1D2_QUIZ_DATA = {
                 South, Black=0 and South=0.
             </p>,
             questionNumber: 2,
-            reveals: ['nonBlackNonSouth'],
-            // Turn on this model's checkbox when the question appears.
-            showModel: 'withInteraction'
+            reveals: ['nonBlackNonSouth']
         },
         {
             question: <>
@@ -193,11 +191,13 @@ export const getRevealedValues = (datasetIdx, numCorrect) =>
         .flatMap(q => q.reveals || []);
 
 
+// Mini quiz for one dataset. `quizData` maps dataset index to its
+// questions; it defaults to the D1 × D2 questions.
 export const D1D2Quizzes = ({
-    datasetIdx, submissionId, onComplete, onProgress, onShowModel,
-    onContinue
+    datasetIdx, submissionId, onComplete, onProgress, onContinue,
+    quizData = D1D2_QUIZ_DATA
 }) => {
-    const questions = D1D2_QUIZ_DATA[datasetIdx] || [];
+    const questions = quizData[datasetIdx] || [];
     const [selectedOptions, setSelectedOptions] = useState(
         questions.map(() => null));
     const [numCorrect, setNumCorrect] = useState(0);
@@ -216,17 +216,9 @@ export const D1D2Quizzes = ({
         }
     }, [numCorrect, datasetIdx, onProgress]);
 
-    // When a new question appears, switch on the model it refers to.
-    useEffect(() => {
-        const next = (D1D2_QUIZ_DATA[datasetIdx] || [])[numCorrect];
-        if (next && next.showModel && onShowModel) {
-            onShowModel(next.showModel);
-        }
-    }, [numCorrect, datasetIdx, onShowModel]);
-
     const [answerShown, setAnswerShown] = useState([]);
     const incorrectFeedbacks = useMemo(() => (
-        D1D2_QUIZ_DATA[datasetIdx] || []
+        quizData[datasetIdx] || []
     ).map((q, idx) => !q.isTextInput ? q.incorrectFeedback : (
         <div key={q.questionNumber}>
             {q.incorrectFeedback}
@@ -242,7 +234,7 @@ export const D1D2Quizzes = ({
                 </button>
             )}
         </div>
-    )), [datasetIdx, answerShown]);
+    )), [datasetIdx, answerShown, quizData]);
 
     const handleIsCorrect = (idx) => (result) => {
         if (result) {
@@ -298,6 +290,6 @@ D1D2Quizzes.propTypes = {
     submissionId: PropTypes.number,
     onComplete: PropTypes.func,
     onProgress: PropTypes.func,
-    onShowModel: PropTypes.func,
-    onContinue: PropTypes.func
+    onContinue: PropTypes.func,
+    quizData: PropTypes.objectOf(PropTypes.arrayOf(PropTypes.object))
 };
