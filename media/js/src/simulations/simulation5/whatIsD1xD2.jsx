@@ -63,8 +63,10 @@ export const WhatIsD1xD2 = ({ checkedModels, setCheckedModels }) => {
                     checked={checkedModels.noInteraction}
                     onChange={() => handleCheckbox('noInteraction')}
                 />
-                <label className="form-check-label"
-                    htmlFor="no-interaction-check">
+                <label htmlFor="no-interaction-check"
+                    className={'form-check-label'
+                        + (checkedModels.noInteraction
+                            ? ' text-primary' : '')}>
                     No-interaction model
                 </label>
             </div>
@@ -112,8 +114,10 @@ export const WhatIsD1xD2 = ({ checkedModels, setCheckedModels }) => {
                     checked={checkedModels.withInteraction}
                     onChange={() => handleCheckbox('withInteraction')}
                 />
-                <label className="form-check-label"
-                    htmlFor="with-interaction-check">
+                <label htmlFor="with-interaction-check"
+                    className={'form-check-label'
+                        + (checkedModels.withInteraction
+                            ? ' text-primary' : '')}>
                     With-interaction model
                 </label>
             </div>
