@@ -216,8 +216,10 @@ export const WhatIsD1xD2 = ({ checkedModels, setCheckedModels }) => {
                     checked={checkedModels.effectsDiD}
                     onChange={() => handleCheckbox('effectsDiD')}
                 />
-                <label className="form-check-label"
-                    htmlFor="effects-did-check">
+                <label htmlFor="effects-did-check"
+                    className={'form-check-label'
+                        + (checkedModels.effectsDiD
+                            ? ' text-primary' : '')}>
                     Effects as DiD
                 </label>
             </div>
