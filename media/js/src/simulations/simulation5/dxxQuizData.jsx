@@ -27,7 +27,7 @@ export const DXX_QUIZ_DATA = {
             options: [
                 'The gap narrows',
                 'The gap widens',
-                'No, I can’t tell',
+                'The gap remains constant',
             ],
             correctAnswerIndex: 2,
             correctFeedback: 'That’s right! You can’t detect the slope '
