@@ -19,6 +19,7 @@ import { RealDataD1D2 } from './realDataD1D2';
 import { RealDataDxX } from './realDataDxX';
 import { getRevealedValues } from './d1d2QuizData';
 import { D1xD2Takeaway } from './d1xd2Takeaway';
+import { DxXTakeaway } from './dxxTakeaway';
 
 // const coursePk = getCoursePk();
 
@@ -260,18 +261,17 @@ export const SimulationFive = () => {
             : []),
         ...(progress[stage] > 1
             ? [{
-                headerId: 'assessDxX',
-                title: 'Part 3: Assessing Interactions',
-                content: <>
-                    <p>
-                        Donec eu libero sit amet quam egestas semper. Aenean
-                        ultricies mi vitae est. Mauris placerat eleifend leo.
-                    </p>
-                    <p>
-                        Simulation complete! You have learned the basics of
-                        Interactions.
-                    </p>
-                </>
+                headerId: 'takeAwayDxX',
+                title: 'Takeaway questions',
+                content: (
+                    <DxXTakeaway
+                        submissionId={submissionId}
+                        setStage={setStage}
+                        setProgress={setProgress}
+                        progress={progress}
+                        stage={stage}
+                    />
+                )
             }]
             : [])
     ];
