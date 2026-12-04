@@ -265,9 +265,7 @@ export const RealDataD1D2 = ({
                             + '\\text{Post} - 0.18'
                             + '\\text{Treatment}'
                         } />
-                        <div className="table-responsive">
-                            <QuizScoreNoInteractionTable />
-                        </div>
+                        <QuizScoreNoInteractionTable />
                     </div>
                 ) : (
                     <div className="dataset-variable-item" />
@@ -299,9 +297,7 @@ export const RealDataD1D2 = ({
                             + '\\text{Treatment} + 1.04'
                             + '(\\text{Post} \\times \\text{Treatment})'
                         } />
-                        <div className="table-responsive">
-                            <QuizScoreWithInteractionTable />
-                        </div>
+                        <QuizScoreWithInteractionTable />
                     </div>
                 ) : (
                     <div className="dataset-variable-item" />
