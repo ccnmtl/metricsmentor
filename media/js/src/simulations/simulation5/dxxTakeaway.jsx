@@ -4,7 +4,7 @@ import { TakeawayQuestion } from '../../TakeawayQuestion';
 import { inlineKatex } from '../../utils/utils';
 
 const DXX_MODEL = 'Y_i = \\beta_0 + \\beta_1 D_i + \\beta_2 X_i + '
-    + '\\beta_3 (D_i \\times X_i) + \\varepsilon_i';
+    + '\\beta_3 (D_i\\mathord{\\times}X_i) + \\varepsilon_i';
 
 const WAGE_EQUATION = '\\widehat{\\text{Wage}} = 2.00 + 1.50\\,\\text{Union} '
     + '+ 0.80\\,\\text{Educ} - 0.10\\,(\\text{Union} \\times \\text{Educ})';

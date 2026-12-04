@@ -76,7 +76,7 @@ export const WhatIsD1xD2 = ({ checkedModels, setCheckedModels }) => {
                         of <Katex tex={'D_1'} /> on <Katex tex={'Y'} /> is
                         the same whether <Katex tex={'D_2'} /> is 0 or 1.
                         There is no interaction term
-                        (<Katex tex={'D_1 \\times D_2'} />).</p>
+                        (<Katex tex={'D_1\\mathord{\\times}D_2'} />).</p>
                     <p className='fw-bold'>For no-interaction model:</p>
 
                     <Katex tex={
@@ -132,13 +132,13 @@ export const WhatIsD1xD2 = ({ checkedModels, setCheckedModels }) => {
                         differ depending on
                         whether <Katex tex={'D_2'} /> is 0 or 1.
                         The interaction term is
-                        (<Katex tex={'D_1 \\times D_2'} />).</p>
+                        (<Katex tex={'D_1\\mathord{\\times}D_2'} />).</p>
                     <p className='fw-bold'>For with-interaction model:</p>
 
                     <Katex tex={
                         '\\hat{Y} = \\hat\\beta_0 + \\hat\\beta_1 D_1 '
                         + '+ \\hat\\beta_2 D_2 '
-                        + '+ \\hat\\beta_3(D_1 \\times D_2)'
+                        + '+ \\hat\\beta_3(D_1\\mathord{\\times}D_2)'
                     } />
 
                     <p className='mt-4 fw-bold'>
@@ -147,7 +147,7 @@ export const WhatIsD1xD2 = ({ checkedModels, setCheckedModels }) => {
 
                     <Katex tex={
                         '\\hat{Y} = 402.50 + 29.30 D_1 + 16.27 D_2 + '
-                        + '12.91 (D_1 \\times D_2)'
+                        + '12.91 (D_1\\mathord{\\times}D_2)'
                     } />
 
                     <div className='mt-4'>
@@ -201,7 +201,7 @@ export const WhatIsD1xD2 = ({ checkedModels, setCheckedModels }) => {
             <h2>Difference-in-Differences (DiD)</h2>
             <p>
                 Difference-in-differences (DiD) uses
-                a <Katex tex={'D_1 \\times D_2'} /> interaction,
+                a <Katex tex={'D_1\\mathord{\\times}D_2'} /> interaction,
                 where one dummy represents time (before vs.
                 after) and the other represents group (treated vs. control).
                 DiD compares the change over time between the groups.</p>
@@ -230,7 +230,7 @@ export const WhatIsD1xD2 = ({ checkedModels, setCheckedModels }) => {
                         equation:</p>
                     <Katex tex={
                         '\\hat{Y} = 402.50 + 29.30 D_1 + 16.27 D_2 + '
-                            + '12.91 (D_1 \\times D_2)'
+                            + '12.91 (D_1\\mathord{\\times}D_2)'
                     } />
                     <p className="mt-3 mb-2">
                         Let <Katex tex={'D_1'} /> represent time
