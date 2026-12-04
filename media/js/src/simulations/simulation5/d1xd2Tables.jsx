@@ -16,9 +16,9 @@ export const NoInteractionTable = () => (
                 <Katex key="h1" tex={'D_1'} />,
                 <Katex key="h2" tex={'D_2'} />,
                 <Katex key="h3"
-                    tex={'\\bar{Y}'} />,
+                    tex={'\\hat{Y}'} />,
                 <Katex key="h4"
-                    tex={'\\bar{Y} \\text{ value}'
+                    tex={'\\hat{Y} \\text{ value}'
                     } />,
                 <Katex key="h5" tex={
                     '\\text{Effect of }' +
@@ -97,9 +97,9 @@ export const WithInteractionTable = () => (
                 <Katex key="h1" tex={'D_1'} />,
                 <Katex key="h2" tex={'D_2'} />,
                 <Katex key="h3"
-                    tex={'\\bar{Y}'} />,
+                    tex={'\\hat{Y}'} />,
                 <Katex key="h4"
-                    tex={'\\bar{Y} \\text{ value}'
+                    tex={'\\hat{Y} \\text{ value}'
                     } />,
                 <Katex key="h5" tex={
                     '\\text{Effect of }' +
@@ -130,7 +130,7 @@ export const WithInteractionTable = () => (
                     {content: <Katex
                         tex={'431.80'} />},
                     {content: <Katex className="hi-val" tex={
-                        '29.30~(\\hat\\beta_1)'} />},
+                        '\\hat\\beta_1=29.30'} />},
                 ],
                 [
                     {content: <Katex tex={'C'} />,
@@ -157,8 +157,8 @@ export const WithInteractionTable = () => (
                     {content: <Katex
                         tex={'460.98'} />},
                     {content: <Katex className="hi-val" tex={
-                        '42.21~(\\hat\\beta_1' +
-                        ' + \\hat\\beta_3)'} />},
+                        '\\hat\\beta_1' +
+                        ' + \\hat\\beta_3=42.21'} />},
                 ],
             ]}
         />
@@ -172,7 +172,7 @@ export const DiDSetUpTable = () => (
                 <Katex key="h0"
                     tex={'\\text{Group}'} />,
                 <Katex key="h1" tex={'D_1, D_2'} />,
-                <Katex key="h2" tex={'\\bar{Y}'} />
+                <Katex key="h2" tex={'\\hat{Y}'} />
             ]}
             rows={[
                 [
@@ -214,7 +214,7 @@ export const WageNoInteractionTable = () => (
                 <Katex key="h1" tex={
                     '\\textit{South, Black}'} />,
                 <Katex key="h2" tex={
-                    '\\bar{\\textit{Wage}}'
+                    '\\hat{\\textit{Wage}}'
                     + ' \\text{ value}'} />,
                 <Katex key="h3" tex={
                     '\\text{Effect of}'
@@ -280,7 +280,7 @@ export const WageWithInteractionTable = ({ revealed }) => {
                 <Katex key="h1" tex={
                     '\\textit{South, Black}'} />,
                 <Katex key="h2" tex={
-                    '\\bar{\\textit{Wage}}'
+                    '\\hat{\\textit{Wage}}'
                     + ' \\text{ value}'} />,
                 <Katex key="h3" tex={
                     '\\text{Effect of}'
@@ -340,7 +340,7 @@ export const QuizScoreNoInteractionTable = () => (
                 <Katex key="h1" tex={
                     '\\textit{Post, Treatment}'} />,
                 <Katex key="h2" tex={
-                    '\\bar{\\textit{quizScore}}'
+                    '\\hat{\\textit{quizScore}}'
                     + ' \\text{ value}'} />,
                 <Katex key="h3" tex={
                     '\\text{Effect of}'
@@ -396,7 +396,7 @@ export const QuizScoreWithInteractionTable = () => (
                 <Katex key="h1" tex={
                     '\\textit{Post, Treatment}'} />,
                 <Katex key="h2" tex={
-                    '\\bar{\\textit{quizScore}}'
+                    '\\hat{\\textit{quizScore}}'
                     + ' \\text{ value}'} />,
                 <Katex key="h3" tex={
                     '\\text{Effect of}'
@@ -445,7 +445,7 @@ export const DiDyValueTable = () => (
             headers={[
                 <Katex key="h0"
                     tex={'\\text{Group}'} />,
-                <Katex key="h1" tex={'\\bar{Y}\\text{ value}'} />,
+                <Katex key="h1" tex={'\\hat{Y}\\text{ value}'} />,
                 <Katex key="h2" tex={'\\text{Group changes before} ' +
                     '\\to \\text{after}'} />
             ]}

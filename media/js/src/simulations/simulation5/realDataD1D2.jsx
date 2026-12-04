@@ -69,8 +69,8 @@ export const RealDataD1D2 = ({
         <>
             <p>
                 Let&rsquo;s apply what you&rsquo;ve
-                learned about <Katex tex={'D_1 x D_2'} />
-                using real-world datasets.
+                learned about <Katex tex={'D_1\\timesD_2'} /> using
+                real-world datasets.
             </p>
             <p id="d1d2-choose-dataset">
                 Choose a dataset for your analysis:
@@ -135,10 +135,10 @@ export const RealDataD1D2 = ({
                     <b>Variables:</b>
                 </p>
                 <ul className="list-unstyled ms-3">
-                    <li>South=0: Non-Southern states</li>
-                    <li>South=1: Southern states</li>
-                    <li>Black=0: Non-Black individuals</li>
-                    <li>Black=1: Black individuals</li>
+                    <li><Katex tex={'South=0'} />: Non-Southern states</li>
+                    <li><Katex tex={'South=1'} />: Southern states</li>
+                    <li><Katex tex={'Black=0'} />: Non-Black individuals</li>
+                    <li><Katex tex={'Black=1'} />: Black individuals</li>
                 </ul>
 
                 <div className="form-check mt-3">
@@ -162,7 +162,7 @@ export const RealDataD1D2 = ({
                             no-interaction:
                         </p>
                         <Katex tex={
-                            '\\bar{y} = \\hat\\beta_0 + \\hat\\beta_1 '
+                            '\\hat{Y} = \\hat\\beta_0 + \\hat\\beta_1 '
                             + 'D_{\\text{Black}} + \\hat\\beta_2 '
                             + 'D_{\\text{South}}'
                         } />
@@ -211,7 +211,7 @@ export const RealDataD1D2 = ({
                 )}
             </>}
             {selected === 1 && <>
-                <h3 className="pt-3">Learning app intervention</h3>
+                <h3 className="pt-5 pb-3">Learning app intervention</h3>
                 <p><b>Source</b>: Seyhan Erden, Spring 2026 Introduction to
                 Econometrics in-class experiment.</p>
                 <p>
@@ -219,17 +219,19 @@ export const RealDataD1D2 = ({
                     randomized experiment comparing two instructional methods.
                     Students were assigned to either conventional textbook
                     instruction or Metrics Mentor, an online learning app. Each
-                    student&apos;s score-gain measures learning outcomes across
-                    the two groups.
+                    student&rsquo;s score-gain measures learning outcomes
+                    across the two groups.
                 </p>
                 <p>
                     <b>Variables:</b>
                 </p>
                 <ul className="list-unstyled ms-3">
-                    <li>Post=0: Before intervention</li>
-                    <li>Post=1: After intervention</li>
-                    <li>Treatment=0: Control group with textbook</li>
-                    <li>Treatment=1: Treatment group with learning app</li>
+                    <li><Katex tex={'Post=0'} />: Before intervention</li>
+                    <li><Katex tex={'Post=1'} />: After intervention</li>
+                    <li><Katex tex={'Treatment=0'} />:
+                        Control group with textbook</li>
+                    <li><Katex tex={'Treatment=1'} />:
+                        Treatment group with learning app</li>
                 </ul>
 
                 <div className="form-check mt-3">
@@ -253,7 +255,7 @@ export const RealDataD1D2 = ({
                             no-interaction:
                         </p>
                         <Katex tex={
-                            '\\bar{y} = \\hat\\beta_0 + \\hat\\beta_1 '
+                            '\\hat{Y} = \\hat\\beta_0 + \\hat\\beta_1 '
                             + 'D_{\\text{Post}} + \\hat\\beta_2 '
                             + 'D_{\\text{Treatment}}'
                         } />
@@ -263,7 +265,9 @@ export const RealDataD1D2 = ({
                             + '\\text{Post} - 0.18'
                             + '\\text{Treatment}'
                         } />
-                        <QuizScoreNoInteractionTable />
+                        <div className="table-responsive">
+                            <QuizScoreNoInteractionTable />
+                        </div>
                     </div>
                 ) : (
                     <div className="dataset-variable-item" />
@@ -295,7 +299,9 @@ export const RealDataD1D2 = ({
                             + '\\text{Treatment} + 1.04'
                             + '(\\text{Post} \\times \\text{Treatment})'
                         } />
-                        <QuizScoreWithInteractionTable />
+                        <div className="table-responsive">
+                            <QuizScoreWithInteractionTable />
+                        </div>
                     </div>
                 ) : (
                     <div className="dataset-variable-item" />

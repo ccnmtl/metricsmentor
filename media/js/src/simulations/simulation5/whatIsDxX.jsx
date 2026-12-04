@@ -222,7 +222,7 @@ export const WhatIsDxX = ({ checkedModels, setCheckedModels }) => {
                 <div className="dataset-variable-item" />
             )}
 
-            <p>Let&apos;s apply what you&apos;ve learned here on
+            <p>Let&rsquo;s apply what you&rsquo;ve learned here on
                 real-world datasets.</p>
         </>
     );

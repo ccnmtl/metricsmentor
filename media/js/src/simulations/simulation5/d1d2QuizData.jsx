@@ -271,7 +271,7 @@ export const D1D2Quizzes = ({
             {isComplete && (
                 <div className="mt-4 text-center border-top pt-3">
                     <p className="text-success fw-bold">
-                        You&apos;ve completed the analysis of this dataset.
+                        You&rsquo;ve completed the analysis of this dataset.
                     </p>
                     {onContinue && (
                         <button className="btn btn-sm btn-success"
