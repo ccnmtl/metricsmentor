@@ -49,7 +49,7 @@ export const NoInteractionTable = () => (
                     {content: <Katex
                         tex={'433.71'} />},
                     {content: <Katex className="hi-val" tex={
-                        '33.43~(\\hat\\beta_1)'} />},
+                        '33.43\\,(=\\hat\\beta_1)'} />},
                 ],
                 [
                     {content: <Katex tex={'C'} />,
@@ -76,7 +76,7 @@ export const NoInteractionTable = () => (
                     {content: <Katex
                         tex={'457.04'} />},
                     {content: <Katex className="hi-val" tex={
-                        '33.43~(\\hat\\beta_1)'} />},
+                        '33.43\\,(=\\hat\\beta_1)'} />},
                 ],
             ]}
         />
@@ -130,7 +130,7 @@ export const WithInteractionTable = () => (
                     {content: <Katex
                         tex={'431.80'} />},
                     {content: <Katex className="hi-val" tex={
-                        '\\hat\\beta_1=29.30'} />},
+                        '29.30\\,(=\\hat\\beta_1)'} />},
                 ],
                 [
                     {content: <Katex tex={'C'} />,
@@ -157,8 +157,8 @@ export const WithInteractionTable = () => (
                     {content: <Katex
                         tex={'460.98'} />},
                     {content: <Katex className="hi-val" tex={
-                        '\\hat\\beta_1' +
-                        ' + \\hat\\beta_3=42.21'} />},
+                        '42.21\\,(=\\hat\\beta_1' +
+                        ' + \\hat\\beta_3)'} />},
                 ],
             ]}
         />
@@ -236,7 +236,7 @@ export const WageNoInteractionTable = () => (
                         {content: '1, 0'},
                         {content: '921'},
                         {content: <Katex tex={
-                            '- 99~(\\hat\\beta_1)'} />},
+                            '-99\\,(=\\hat\\beta_1)'} />},
                     ],
                     [
                         {content: 'C: Black, Non-South',
@@ -251,7 +251,7 @@ export const WageNoInteractionTable = () => (
                         {content: '1, 1'},
                         {content: '699'},
                         {content: <Katex tex={
-                            '- 99~(\\hat\\beta_1)'} />},
+                            '-99\\,(=\\hat\\beta_1)'} />},
                     ],
                 ]}
             />
@@ -304,7 +304,7 @@ export const WageWithInteractionTable = ({ revealed }) => {
                         {content: '1, 0'},
                         {content: '932'},
                         {content: show('nonBlackNonSouth', <Katex tex={
-                            '-83~(\\hat\\beta_1)'} />)},
+                            '-83\\,(=\\hat\\beta_1)'} />)},
                     ],
                     [
                         {content: 'C: Black, Non-South',
@@ -319,7 +319,7 @@ export const WageWithInteractionTable = ({ revealed }) => {
                         {content: '1, 1'},
                         {content: show('blackSouth', '664')},
                         {content: show('blackSouth', <Katex tex={
-                            '-196~(\\hat\\beta_1 + \\hat\\beta_3)'} />)},
+                            '-196\\,(=\\hat\\beta_1 + \\hat\\beta_3)'} />)},
                     ],
                 ]}
             />
@@ -366,7 +366,7 @@ export const QuizScoreNoInteractionTable = () => (
                         {content: '1, 0'},
                         {content: '5.40'},
                         {content: <Katex tex={
-                            '1.11~(\\hat\\beta_1)'} />},
+                            '1.11\\,(=\\hat\\beta_1)'} />},
                     ],
                     [
                         {content: 'C: Treatment, Before',
@@ -381,7 +381,7 @@ export const QuizScoreNoInteractionTable = () => (
                         {content: '1, 1'},
                         {content: '5.22'},
                         {content: <Katex tex={
-                            '1.11~(\\hat\\beta_1)'} />},
+                            '1.11\\,(=\\hat\\beta_1)'} />},
                     ],
                 ]}
             />
@@ -424,7 +424,7 @@ export const QuizScoreWithInteractionTable = () => (
                         {content: '1, 0'},
                         {content: '5.15'},
                         {content: <Katex tex={
-                            '0.60~(\\hat\\beta_1)'} />},
+                            '0.60\\,(=\\hat\\beta_1)'} />},
                     ],
                     [
                         {content: 'C: Treatment, Before',
@@ -439,7 +439,7 @@ export const QuizScoreWithInteractionTable = () => (
                         {content: '1, 1'},
                         {content: '5.49'},
                         {content: <Katex tex={
-                            '1.64~(\\hat\\beta_1 + \\hat\\beta_3)'} />},
+                            '1.64\\,(=\\hat\\beta_1 + \\hat\\beta_3)'} />},
                     ],
                 ]}
             />
@@ -466,7 +466,7 @@ export const DiDyValueTable = () => (
                 [
                     {content: 'B: Control, After'},
                     {content: <Katex tex={'431.80'} />},
-                    {content: <Katex tex={'29.30 (\\hat\\beta_1)'} />}
+                    {content: <Katex tex={'29.30\\,(=\\hat\\beta_1)'} />}
                 ],
                 [
                     {content: 'C: Treated, Before'},
@@ -476,7 +476,7 @@ export const DiDyValueTable = () => (
                 [
                     {content: 'D: Treated, After'},
                     {content: <Katex tex={'460.98'} />},
-                    {content: <Katex tex={'42.21 (\\hat\\beta_1 + ' +
+                    {content: <Katex tex={'42.21\\,(=\\hat\\beta_1 + ' +
                         '\\hat\\beta_3)'} />}
                 ],
             ]}
