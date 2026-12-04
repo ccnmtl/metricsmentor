@@ -69,7 +69,7 @@ export const RealDataD1D2 = ({
         <>
             <p>
                 Let&rsquo;s apply what you&rsquo;ve
-                learned about <Katex tex={'D_1\\timesD_2'} /> using
+                learned about <Katex tex={'D_1\\mathord{\\times}D_2'} /> using
                 real-world datasets.
             </p>
             <p id="d1d2-choose-dataset">
