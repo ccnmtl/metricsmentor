@@ -94,11 +94,11 @@ export const SimulationFive = () => {
             interactions:
             <ul>
                 <li>between two dummy variables
-                    ({inlineKatex('D_1 \\times D_2')}),</li>
+                    ({inlineKatex('D_1\\mathord{\\times}D_2')}),</li>
                 <li>between a dummy and a continuous variable
-                    ({inlineKatex('D \\times X')}), and</li>
+                    ({inlineKatex('D\\mathord{\\times}X')}), and</li>
                 <li>between two continuous variables
-                    ({inlineKatex('X_1 \\times X_2')}).</li>
+                    ({inlineKatex('X_1\\mathord{\\times}X_2')}).</li>
             </ul>
             {mkModuleBtns()}
         </>
@@ -114,7 +114,7 @@ export const SimulationFive = () => {
                 <p>
                 After completing this section, you will be able to compare the
                 mean outcomes of four groups, use those comparisons to derive
-                the {inlineKatex('D_1 \\times D_2')} interaction term,
+                the {inlineKatex('D_1\\mathord{\\times}D_2')} interaction term,
                 and interpret it as the difference-in-differences estimator.
                 </p>
                 {mkProgressBar()}

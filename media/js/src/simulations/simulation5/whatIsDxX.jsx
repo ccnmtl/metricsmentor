@@ -18,7 +18,7 @@ export const WhatIsDxX = ({ checkedModels, setCheckedModels }) => {
     return (
         <>
             <p>
-                A {inlineKatex('D \\times X')} interaction allows the
+                A {inlineKatex('D\\mathord{\\times}X')} interaction allows the
                 relationship between {inlineKatex('X')} and {inlineKatex('Y')}
                 to differ between the {inlineKatex('D=0')} and
                 {' '}{inlineKatex('D=1')} groups. Without the interaction, both
@@ -82,8 +82,8 @@ export const WhatIsDxX = ({ checkedModels, setCheckedModels }) => {
                     <p className='fw-bold'>For no-interaction model:</p>
 
                     <Katex tex={
-                        '\\hat{Y}_i = \\hat\\beta_0 + \\hat\\beta_1 D_i '
-                        + '+ \\hat\\beta_2 X_i'
+                        '\\hat{Y} = \\hat\\beta_0 + \\hat\\beta_1 D '
+                        + '+ \\hat\\beta_2 X'
                     } />
 
                     <p className='mt-4 fw-bold'>
@@ -161,9 +161,9 @@ export const WhatIsDxX = ({ checkedModels, setCheckedModels }) => {
                     <p className='fw-bold'>For with-interaction model:</p>
 
                     <Katex tex={
-                        '\\hat{Y}_i = \\hat\\beta_0 + \\hat\\beta_1 D_i '
-                        + '+ \\hat\\beta_2 X_i '
-                        + '+ \\hat\\beta_3 (D_i \\times X_i)'
+                        '\\hat{Y} = \\hat\\beta_0 + \\hat\\beta_1 D '
+                        + '+ \\hat\\beta_2 X '
+                        + '+ \\hat\\beta_3 (D\\mathord{\\times}X)'
                     } />
 
                     <p className='mt-4 fw-bold'>
@@ -171,8 +171,8 @@ export const WhatIsDxX = ({ checkedModels, setCheckedModels }) => {
                     </p>
 
                     <Katex tex={
-                        '\\hat{Y}_i = 364.85 + 47.63 D_i + 8.43 X_i '
-                        + '- 2.63 (D_i \\times X_i)'
+                        '\\hat{Y} = 364.85 + 47.63 D + 8.43 X '
+                        + '- 2.63 (D\\mathord{\\times}X)'
                     } />
 
                     <DxXWithInteractionTable />

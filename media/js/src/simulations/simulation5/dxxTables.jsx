@@ -128,7 +128,7 @@ const SlopeFormula = ({ before, slope }) => (
     <>
         <Katex tex={before} />{' '}
         <Katex className="hi-val" tex={slope} />
-        <Katex tex={'X_i'} />
+        <Katex tex={'X'} />
     </>
 );
 
@@ -152,7 +152,7 @@ export const DxXNoInteractionTable = () => (
                 [
                     {content: '0', isHeader: true},
                     {content: <Katex tex={
-                        '\\hat\\beta_0 + \\hat\\beta_2 X_i'} />},
+                        '\\hat\\beta_0 + \\hat\\beta_2 X'} />},
                     {content: <SlopeFormula
                         before={'\\hat{Y} = 372.98 +'} slope="6.81" />},
                 ],
@@ -160,9 +160,9 @@ export const DxXNoInteractionTable = () => (
                     {content: '1', isHeader: true},
                     {content: <Katex tex={
                         '\\hat\\beta_0 + \\hat\\beta_1 '
-                        + '+ \\hat\\beta_2 X_i'} />},
+                        + '+ \\hat\\beta_2 X'} />},
                     {content: <SlopeFormula
-                        before={'\\hat{Y} = (372.98 + 34.27) + 6.81 X_i'
+                        before={'\\hat{Y} = (372.98 + 34.27) + 6.81 X'
                             + ' = 407.25 +'}
                         slope="6.81" />},
                 ],
@@ -185,7 +185,7 @@ export const DxXWithInteractionTable = () => (
                 [
                     {content: '0', isHeader: true},
                     {content: <Katex tex={
-                        '\\hat\\beta_0 + \\hat\\beta_2 X_i'} />},
+                        '\\hat\\beta_0 + \\hat\\beta_2 X'} />},
                     {content: <SlopeFormula
                         before={'\\hat{Y} = 364.85 +'} slope="8.43" />},
                 ],
@@ -193,10 +193,10 @@ export const DxXWithInteractionTable = () => (
                     {content: '1', isHeader: true},
                     {content: <Katex tex={
                         '(\\hat\\beta_0 + \\hat\\beta_1) + '
-                        + '(\\hat\\beta_2 + \\hat\\beta_3) X_i'} />},
+                        + '(\\hat\\beta_2 + \\hat\\beta_3) X'} />},
                     {content: <SlopeFormula
                         before={'\\hat{Y} = (364.85 + 47.63) '
-                            + '+ (8.43 - 2.63) X_i = 412.48 +'}
+                            + '+ (8.43 - 2.63) X = 412.48 +'}
                         slope="5.80" />},
                 ],
             ]}
