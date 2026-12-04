@@ -158,7 +158,7 @@ export const WhatIsD1xD2 = ({ checkedModels, setCheckedModels }) => {
                     <div>
                         <p className='mt-4 fw-bold'>Key points:</p>
                         <ul>
-                            <li>
+                            <li className="mb-2">
                                 Effect of <Katex tex={'D_1'} /> depends
                                 on <Katex tex={'D_2'} />:
                                 <ul>
@@ -169,7 +169,7 @@ export const WhatIsD1xD2 = ({ checkedModels, setCheckedModels }) => {
                                         + '\\hat\\beta_3'} /></li>
                                 </ul>
                             </li>
-                            <li>
+                            <li className="mb-2">
                                 The change in the effect
                                 of <Katex tex={'D_1'} /> on
                                 <Katex tex={'\\text{ }Y'} /> as
@@ -183,7 +183,7 @@ export const WhatIsD1xD2 = ({ checkedModels, setCheckedModels }) => {
                                     </li>
                                 </ul>
                             </li>
-                            <li>
+                            <li className="mb-2">
                                 <Katex tex={'\\hat\\beta_3'} /> is the
                                 interaction coefficient.
                             </li>
@@ -248,24 +248,24 @@ export const WhatIsD1xD2 = ({ checkedModels, setCheckedModels }) => {
                     </div>
                     <DiDSetUpTable />
                     <p>
-                        The <Katex tex={'y'} /> values for the Control and
+                        The <Katex tex={'Y'} /> values for the Control and
                         Treated groups, before and after:</p>
                     <DiDyValueTable />
                     <div>
                         <p className='mt-4 fw-bold'>Key points:</p>
                         <ul>
-                            <li>
+                            <li className="mb-2">
                                 DiD measures how outcomes change over time for
                                 a treated group relative to how much it changes
                                 for a control group.
                             </li>
-                            <li>
+                            <li className="mb-2">
                                 DiD = (Treated After − Treated Before) −
                                 (Control After − Control Before)<br />
                                 <Katex tex={'DiD = 42.21 - 29.30 = 12.91' +
                                 ' = \\hat\\beta_3'} />
                             </li>
-                            <li>
+                            <li className="mb-2">
                                 The green dashed line on the graph is the
                                 counterfactual for the treated group. It is the
                                 predicted path an outcome would have followed
