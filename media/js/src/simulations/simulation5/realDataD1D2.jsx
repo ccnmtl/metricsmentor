@@ -129,8 +129,7 @@ export const RealDataD1D2 = ({
                 <p>
                     This dataset contains wage observations for Black and
                     non-Black individuals across Southern and non-Southern U.S.
-                    states, allowing for comparison across both race and
-                    region.
+                    states, allowing for comparison across both race and region.
                 </p>
                 <p>
                     <b>Variables:</b>
