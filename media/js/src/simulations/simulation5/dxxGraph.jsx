@@ -182,8 +182,9 @@ export const DxXGraph = ({ dataset, model }) => {
         legend: {
             x: 0.5,
             xanchor: 'center',
-            y: -0.2,
-            yanchor: 'top',
+            yref: 'container',
+            y: 0,
+            yanchor: 'bottom',
             orientation: 'h',
             font: { size: 11 },
         },
