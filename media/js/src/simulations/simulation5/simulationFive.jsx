@@ -23,6 +23,8 @@ import { DxXTakeaway } from './dxxTakeaway';
 
 // const coursePk = getCoursePk();
 
+const X1XX2_READY = false;
+
 export const SimulationFive = () => {
     const [stage, setStage] = useState(0);
     const [submissionId, setSubmissionId] = useState(null);
@@ -63,7 +65,9 @@ export const SimulationFive = () => {
 
     const handleStage = (e) => setStage(parseInt(e.target.value));
 
-    const mkModuleBtns = () => ['D1 × D2', 'D × X', 'X1 × X2']
+    const moduleLabels = ['D1 × D2', 'D × X', 'X1 × X2']
+        .slice(0, X1XX2_READY ? 3 : 2);
+    const mkModuleBtns = () => moduleLabels
         .map((label, index) => (
             <button onClick={handleStage} key={index}
                 value={index} className={'btn btn-primary m-1'}
@@ -266,6 +270,7 @@ export const SimulationFive = () => {
                 content: (
                     <DxXTakeaway
                         submissionId={submissionId}
+                        showNextModule={X1XX2_READY}
                         setStage={setStage}
                         setProgress={setProgress}
                         progress={progress}

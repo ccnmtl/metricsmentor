@@ -13,7 +13,8 @@ const k = inlineKatex;
 const b = (n) => inlineKatex(`\\beta_${n}`);
 
 export const DxXTakeaway = ({
-    submissionId, setStage, setProgress, progress, stage
+    submissionId, setStage, setProgress, progress, stage,
+    showNextModule = true
 }) => {
     const [visibleIndex, setVisibleIndex] = useState(0);
 
@@ -353,18 +354,20 @@ export const DxXTakeaway = ({
                         interactions!<br />
                         &#127881; &#127881; &#127881;
                     </div>
-                    <div className="simulation__step-prompt
-                        mt-3 text-center mb-3">
-                        You can move on to X1 &times; X2 interactions whenever
-                        you&rsquo;re ready.
-                    </div>
-                    <div style={{display: 'flex', justifyContent: 'center',
-                        gap: '10px'}}>
-                        <button className="btn btn-primary"
-                            onClick={() => setStage(2)}>
-                            X1 &times; X2
-                        </button>
-                    </div>
+                    {showNextModule && <>
+                        <div className="simulation__step-prompt
+                            mt-3 text-center mb-3">
+                            You can move on to X1 &times; X2 interactions
+                            whenever you&rsquo;re ready.
+                        </div>
+                        <div style={{display: 'flex',
+                            justifyContent: 'center', gap: '10px'}}>
+                            <button className="btn btn-primary"
+                                onClick={() => setStage(2)}>
+                                X1 &times; X2
+                            </button>
+                        </div>
+                    </>}
                 </>
             )}
         </>
@@ -373,6 +376,7 @@ export const DxXTakeaway = ({
 
 DxXTakeaway.propTypes = {
     submissionId: PropTypes.number,
+    showNextModule: PropTypes.bool,
     setStage: PropTypes.func.isRequired,
     setProgress: PropTypes.func.isRequired,
     progress: PropTypes.arrayOf(PropTypes.number).isRequired,
