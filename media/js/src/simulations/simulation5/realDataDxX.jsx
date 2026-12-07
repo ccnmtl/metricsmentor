@@ -115,7 +115,7 @@ export const RealDataDxX = ({
                 help as you continue with your analysis.
             </>} />
             <button
-                className="btn btn-primary mt-2"
+                className="btn btn-sm btn-primary mb-4"
                 data-bs-toggle="modal"
                 data-bs-target="#equationsCoefficientsDxXModal">
                 Equations and Coefficients
