@@ -10,6 +10,10 @@ const MODEL_COLORS = {
     withInteraction: { a: COLOR_A, b: COLOR_B },
 };
 
+// Pixels between the last points and the DiD arrow: enough to clear the
+// value labels drawn to the right of those points.
+const ARROW_SHIFT = 46;
+
 // Label shown in place of a value that is still locked behind a quiz.
 const HIDDEN_LABEL = '?';
 
@@ -38,9 +42,11 @@ export const InteractionGraph = ({ dataset, model, revealed }) => {
         const color = series.color || MODEL_COLORS[model][colorKey];
         // Push the first point's label left and the last point's right,
         // off the sloped line.
+        const tp = series.textposition;
+        const custom = Array.isArray(tp) ? tp : tp && tp[model];
         const textposition = colorKey === 'a'
             ? ['top left', 'top right']
-            : series.textposition || ['bottom left', 'bottom right'];
+            : custom || ['bottom left', 'bottom right'];
         const gated = quizGatedLabels && quizGatedLabels[series.key];
         return {
             x: [0, 1],
@@ -106,22 +112,28 @@ export const InteractionGraph = ({ dataset, model, revealed }) => {
             range: [-0.15, 1.35],
             zeroline: false,
             automargin: true,
+            ticklabelstandoff: 20,
         },
         yaxis: {
             title: { text: yTitle },
             range: combinedRange,
             zeroline: false,
             automargin: true,
+            ticklabelstandoff: 15,
         },
         legend: {
             x: 0.5,
             xanchor: 'center',
-            y: -0.2,
-            yanchor: 'top',
+            yref: 'container',
+            y: 0,
+            yanchor: 'bottom',
             orientation: 'h',
             font: { size: 11 },
         },
-        margin: { t: 50, b: 110, l: 70, r: 40 },
+        // Extra right margin for the shifted DiD arrow and its label.
+        margin: {
+            t: 50, b: 110, l: 70, r: diffStyle === 'arrow' ? 70 : 40,
+        },
         showlegend: true,
         paper_bgcolor: 'white',
         plot_bgcolor: 'white',
@@ -159,23 +171,23 @@ export const InteractionGraph = ({ dataset, model, revealed }) => {
             ];
         } else {
             layout.annotations = [
-                // Double-headed arrow between counterfactual and series B
                 {
-                    x: 1.08, y: yBWith[1], ax: 1.08, ay: mid,
+                    x: 1, y: yBWith[1], ax: 1, ay: mid,
                     axref: 'x', ayref: 'y', showarrow: true,
                     arrowhead: 2, arrowsize: 1, arrowwidth: 1.5,
-                    arrowcolor: '#333',
+                    arrowcolor: '#333', xshift: ARROW_SHIFT,
                 },
                 {
-                    x: 1.08, y: counterfactual[1], ax: 1.08, ay: mid,
+                    x: 1, y: counterfactual[1], ax: 1, ay: mid,
                     axref: 'x', ayref: 'y', showarrow: true,
                     arrowhead: 2, arrowsize: 1, arrowwidth: 1.5,
-                    arrowcolor: '#333',
+                    arrowcolor: '#333', xshift: ARROW_SHIFT,
                 },
                 {
-                    x: 1.12, y: mid,
+                    x: 1, y: mid,
                     text: diffLabel(yBWith[1], counterfactual[1]),
                     showarrow: false, xanchor: 'left',
+                    xshift: ARROW_SHIFT + 6,
                     font: { size: 12, color: '#333' },
                 },
             ];
@@ -288,6 +300,9 @@ const QUIZ_SCORE_GRAPH = {
         name: 'B: Treatment',
         noInteraction: [4.11, 5.22],
         withInteraction: [3.85, 5.49],
+        textposition: {
+            withInteraction: ['bottom left', 'top right'],
+        },
     },
     counterfactual: [3.85, 4.45],
 };
