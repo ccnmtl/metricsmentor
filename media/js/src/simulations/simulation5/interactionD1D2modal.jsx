@@ -29,11 +29,12 @@ export const InteractionsD1D2Modal = () => {
                     <Katex tex={
                         'Y_i = \\beta_0 + \\beta_1 D_{1i} '
                         + '+ \\beta_2 D_{2i} '
-                        + '+ \\beta_3(D_{1i}\\mathord{\\times}D_{2i})'
+                        + '+ \\beta_3(D_{1i}\\mathord{\\times}D_{2i}) '
+                        + '+ u_i'
                     } />
                 </p>
-                <table className="table">
-                    <thead>
+                <table className="table mt-5">
+                    <thead className="table-group-divider">
                         <tr>
                             <th scope="col"
                                 className="text-nowrap pe-3 h2">
@@ -69,11 +70,13 @@ export const InteractionsD1D2Modal = () => {
                             <td className="text-nowrap">
                                 <p className="mt-0 p-0 mb-3">
                                     <b>No-interaction:</b><br />
+                                    Intercept coefficient<br />
                                     Mean of <Katex tex={'Y'} /> for baseline
                                     group.
                                 </p>
                                 <p>
                                     <b>With-interaction:</b><br />
+                                    Intercept coefficient<br />
                                     Mean of <Katex tex={'Y'} /> for baseline
                                     group.
                                 </p>
@@ -116,7 +119,7 @@ export const InteractionsD1D2Modal = () => {
                                 </p>
                                 <p>
                                     <b>With-interaction:</b><br />
-                                    Interaction coefficient.
+                                    Interaction coefficient.<br />
                                     Change in the effect of
                                     <Katex tex={'\\,D_1'} /> on
                                     <Katex tex={'\\,Y'} /> from
@@ -127,8 +130,8 @@ export const InteractionsD1D2Modal = () => {
                         </tr>
                     </tbody>
                 </table>
-                <table className="table">
-                    <thead>
+                <table className="table mt-5">
+                    <thead className="table-group-divider">
                         <tr>
                             <th scope="col"
                                 className="text-nowrap pe-3 h2">
@@ -214,8 +217,8 @@ export const InteractionsD1D2Modal = () => {
                         </tr>
                     </tbody>
                 </table>
-                <table className="table">
-                    <thead>
+                <table className="table mt-5">
+                    <thead className="table-group-divider">
                         <tr>
                             <th scope="col"
                                 className="text-nowrap pe-3 h2">
@@ -317,8 +320,8 @@ export const EquationsCoefficientsD1D2Modal = () => {
                         + '+ \\beta_3(D_{1i}\\mathord{\\times}D_{2i})'
                     } />
                 </p>
-                <table className="table">
-                    <thead>
+                <table className="table mt-5">
+                    <thead className="table-group-divider">
                         <tr>
                             <th scope="col"
                                 className="text-nowrap pe-3 h2">
@@ -401,7 +404,7 @@ export const EquationsCoefficientsD1D2Modal = () => {
                                 </p>
                                 <p>
                                     <b>With-interaction:</b><br />
-                                    Interaction coefficient.
+                                    Interaction coefficient.<br />
                                     Change in the effect of
                                     <Katex tex={'\\,D_1'} /> on
                                     <Katex tex={'\\,Y'} /> from
@@ -412,8 +415,8 @@ export const EquationsCoefficientsD1D2Modal = () => {
                         </tr>
                     </tbody>
                 </table>
-                <table className="table">
-                    <thead>
+                <table className="table mt-5">
+                    <thead className="table-group-divider">
                         <tr>
                             <th scope="col"
                                 className="text-nowrap pe-3 h2">
@@ -499,8 +502,8 @@ export const EquationsCoefficientsD1D2Modal = () => {
                         </tr>
                     </tbody>
                 </table>
-                <table className="table">
-                    <thead>
+                <table className="table mt-5">
+                    <thead className="table-group-divider">
                         <tr>
                             <th scope="col"
                                 className="text-nowrap pe-3 h2">
