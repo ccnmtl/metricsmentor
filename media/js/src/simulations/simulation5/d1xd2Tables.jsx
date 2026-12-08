@@ -212,15 +212,19 @@ export const WageNoInteractionTable = () => (
                 tableClass="text-center"
                 headers={[
                     'Group',
-                    <Katex key="h1" tex={
-                        '\\textit{South, Black}'} />,
+                    <span key={'h1'}>
+                        <Katex tex={'South'} />,
+                        <Katex tex={'Black'} />
+                    </span>,
                     <Katex key="h2" tex={
                         '\\hat{\\textit{Wage}}'
                         + ' \\text{ value}'} />,
-                    <Katex key="h3" tex={
-                        '\\text{Effect of}'
-                        + ' \\ \\textit{South}: 0 \\to 1'
-                    } />,
+                    <span key={'h3'}>
+                        Effect of
+                        <Katex tex={
+                            ' \\ \\textit{South}: 0 \\to 1'
+                        } />
+                    </span>,
                 ]}
                 rows={[
                     [
@@ -280,15 +284,19 @@ export const WageWithInteractionTable = ({ revealed }) => {
                 tableClass="text-center"
                 headers={[
                     'Group',
-                    <Katex key="h1" tex={
-                        '\\textit{South, Black}'} />,
+                    <span key={'h1'}>
+                        <Katex tex={'South'} />,
+                        <Katex tex={'Black'} />
+                    </span>,
                     <Katex key="h2" tex={
                         '\\hat{\\textit{Wage}}'
                         + ' \\text{ value}'} />,
-                    <Katex key="h3" tex={
-                        '\\text{Effect of}'
-                        + ' \\ \\textit{Black}: 0 \\to 1'
-                    } />,
+                    <span key={'h3'}>
+                        Effect of
+                        <Katex tex={
+                            ' \\ \\textit{South}: 0 \\to 1'
+                        } />
+                    </span>,
                 ]}
                 rows={[
                     [
@@ -342,15 +350,19 @@ export const QuizScoreNoInteractionTable = () => (
                 tableClass="text-center"
                 headers={[
                     'Group',
-                    <Katex key="h1" tex={
-                        '\\textit{Post, Treatment}'} />,
+                    <span key={'h1'}>
+                        <Katex tex={'Post'} />,
+                        <Katex tex={'Treatment'} />
+                    </span>,
                     <Katex key="h2" tex={
                         '\\hat{\\textit{quizScore}}'
                         + ' \\text{ value}'} />,
-                    <Katex key="h3" tex={
-                        '\\text{Effect of}'
-                        + ' \\ \\textit{Post}: 0 \\to 1'
-                    } />,
+                    <span key={'h3'}>
+                        Effect of
+                        <Katex tex={
+                            ' \\ \\textit{Post}: 0 \\to 1'
+                        } />
+                    </span>,
                 ]}
                 rows={[
                     [
@@ -400,15 +412,19 @@ export const QuizScoreWithInteractionTable = () => (
                 tableClass="text-center"
                 headers={[
                     'Group',
-                    <Katex key="h1" tex={
-                        '\\textit{Post, Treatment}'} />,
+                    <span key={'h1'}>
+                        <Katex tex={'Post'} />,
+                        <Katex tex={'Treatment'} />
+                    </span>,
                     <Katex key="h2" tex={
                         '\\hat{\\textit{quizScore}}'
                         + ' \\text{ value}'} />,
-                    <Katex key="h3" tex={
-                        '\\text{Effect of}'
-                        + ' \\ \\textit{Post}: 0 \\to 1'
-                    } />,
+                    <span key={'h3'}>
+                        Effect of
+                        <Katex tex={
+                            ' \\ \\textit{Post}: 0 \\to 1'
+                        } />
+                    </span>,
                 ]}
                 rows={[
                     [
@@ -454,8 +470,11 @@ export const DiDyValueTable = () => (
                 <Katex key="h0"
                     tex={'\\text{Group}'} />,
                 <Katex key="h1" tex={'\\hat{Y}\\text{ value}'} />,
-                <Katex key="h2" tex={'\\text{Group changes before} ' +
+                <span key={'h2'}>
+                    Group changes
+                    <Katex tex={'\\text{before} ' +
                     '\\to \\text{after}'} />
+                </span>
             ]}
             rows={[
                 [
