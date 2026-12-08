@@ -216,9 +216,9 @@ export const WageNoInteractionTable = () => (
                         <Katex tex={'South'} />,
                         <Katex tex={'Black'} />
                     </span>,
-                    <Katex key="h2" tex={
-                        '\\hat{\\textit{Wage}}'
-                        + ' \\text{ value}'} />,
+                    <span key={'h2'}>
+                        <Katex tex={'\\hat{\\textit{Wage}}'} /> value
+                    </span>,
                     <span key={'h3'}>
                         Effect of
                         <Katex tex={
@@ -288,9 +288,9 @@ export const WageWithInteractionTable = ({ revealed }) => {
                         <Katex tex={'South'} />,
                         <Katex tex={'Black'} />
                     </span>,
-                    <Katex key="h2" tex={
-                        '\\hat{\\textit{Wage}}'
-                        + ' \\text{ value}'} />,
+                    <span key={'h2'}>
+                        <Katex tex={'\\hat{\\textit{Wage}}'} /> value
+                    </span>,
                     <span key={'h3'}>
                         Effect of
                         <Katex tex={
@@ -354,9 +354,9 @@ export const QuizScoreNoInteractionTable = () => (
                         <Katex tex={'Post'} />,
                         <Katex tex={'Treatment'} />
                     </span>,
-                    <Katex key="h2" tex={
-                        '\\hat{\\textit{quizScore}}'
-                        + ' \\text{ value}'} />,
+                    <span key={'h2'}>
+                        <Katex tex={'\\hat{\\textit{quizScore}}'} /> value
+                    </span>,
                     <span key={'h3'}>
                         Effect of
                         <Katex tex={
@@ -416,9 +416,9 @@ export const QuizScoreWithInteractionTable = () => (
                         <Katex tex={'Post'} />,
                         <Katex tex={'Treatment'} />
                     </span>,
-                    <Katex key="h2" tex={
-                        '\\hat{\\textit{quizScore}}'
-                        + ' \\text{ value}'} />,
+                    <span key={'h2'}>
+                        <Katex tex={'\\hat{\\textit{quizScore}}'} /> value
+                    </span>,
                     <span key={'h3'}>
                         Effect of
                         <Katex tex={
