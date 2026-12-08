@@ -85,7 +85,7 @@ django-lti-provider==1.1.0
 pylti1p3==2.0.0  # django-lti-provider
 pyjwt==2.15.0  # pylti1p3
 jwcrypto==1.6.0  # pylti1p3
-cryptography==50.0.0  # jwcrypto
+cryptography==51.0.1  # jwcrypto
 django-lti==0.11.0
 django-lti-dynamic-registration==0.1.2
 django-lti-authentication==0.2.0
