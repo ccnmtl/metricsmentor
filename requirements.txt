@@ -1,5 +1,5 @@
 Django>=6.1.2,<7
-asgiref==3.13.0
+asgiref==3.14.0
 httplib2==0.32.0
 feedparser==6.0.10
 Markdown==3.11 # pyup: < 3
