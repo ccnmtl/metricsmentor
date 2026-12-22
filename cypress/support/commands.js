@@ -93,10 +93,19 @@ function callback(violations) {
     });
 }
 
+// Replaces the cypress-axe plugin: inject axe-core into the page under
+// test and run it directly. Violations are logged but do not fail the test.
 Cypress.Commands.add('checkPageA11y', () => {
-    cy.injectAxe();
+    cy.readFile('node_modules/axe-core/axe.min.js', {log: false})
+        .then(source => {
+            cy.window({log: false}).then(win => {
+                win.eval(source);
+            });
+        });
     const ctx = {runOnly: {type: 'tag', values: ['wcag2a']}};
-    cy.checkA11y('html', ctx, callback, true);
+    cy.window({log: false})
+        .then(win => win.axe.run('html', ctx))
+        .then(results => callback(results.violations));
 });
 
 Cypress.Commands.add('resetTestDB', () => {
