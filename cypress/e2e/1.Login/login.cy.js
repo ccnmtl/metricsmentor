@@ -2,6 +2,7 @@ describe('Log In Feature: Test Invalid login', () => {
     it('should not log in', () => {
         cy.visit('/accounts/login/');
         cy.title().should('contain', 'Log in');
+        cy.checkPageA11y();
         // cy.get('#cu-privacy-notice-button').click();
         cy.get('#guest-login').click();
         cy.get('form[name="login_local"] div.login-local-form')
