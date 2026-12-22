@@ -81,7 +81,7 @@ standard-distutils==3.11.9  # oauth2
 oauth2==1.9.0.post1
 oauthlib==4.0.0
 pylti==0.7.0
-django-lti-provider==1.1.0
+django-lti-provider==1.1.1
 pylti1p3==2.0.0  # django-lti-provider
 pyjwt==2.15.0  # pylti1p3
 jwcrypto==1.6.0  # pylti1p3
